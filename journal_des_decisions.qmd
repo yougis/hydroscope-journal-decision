@@ -5,50 +5,455 @@ date: today
 ---
 
 # Introduction
-Ce document consigne l'ensemble des décisions structurantes prises au cours de la Phase A du projet **HydroScope**. Il sert de base de référence pour la rédaction du **Cahier des Charges Fonctionnel (CCF)** et garantit l'alignement entre la vision stratégique de l'OEIL et les besoins métiers.
 
+Ce document consigne les arbitrages structurants de la Phase A du projet **HydroScope** : ceux qui ont changé le **périmètre**, les **livrables**, la **méthode** ou la **répartition des responsabilités**. Le détail des corrections des fiches indicateurs n'y figure pas.
 
-## Tableau des arbitrages
+Il sert de base de référence pour la rédaction du **Cahier des Charges Fonctionnel (CCF)** et garantit l'alignement entre la vision stratégique de l'ŒIL et les besoins métiers de la DAVAR.
 
-| ID  | Date     | Sujet de la décision                                                 | Instance | Statut         |
-|-----|----------|----------------------------------------------------------------------|----------|--------        |
-| D01 | 13/03/26 | Choix du **BVAEP** comme unité de gestion de référence               | COPIL    | Validé         |
-| D02 | 06/04/26 | Adoption d'une approche **multicritère pondérée**                    | COPRO    | Validé         |
-| D03 | 08/04/26 | Création de **3 interfaces distinctes** (Expert, Partenaire, Public) | OEIL     | Validé         |
-| D04 | 14/04/26 | Choix de rationaliser les interfaces à la manière des dispositifs de service numerique de l'OEIL : <br>Accès à la base de donnée <br>une application web avancée (type vulcain Pro)<br>un tableau de bord (type vulcain)     <br>des fiches de d'analyses statiques (type atlas)<br>un bilan d'analyse spatiale automatisé | | |
-| D05 |  xxxx | Choix d'un **socle Open Source**                                     | OEIL     | Validé         |
--
-: Tableau récapitulatif des décisions du projet HydroScope {.striped .hover}
+**Règle de lecture.** Les dates indiquées correspondent aux **échanges qui documentent** l'entrée, pas nécessairement à une validation formelle. Lorsqu'aucune validation finale n'a été retrouvée dans les éléments consultés, elle est explicitement signalée.
+
+## Légende des statuts
+
+| Statut | Portée | Effet pour le CCF |
+|---|---|---|
+| **Cadrage explicité** | Type d'entrée, distinct des statuts de décision. Fixe le périmètre dans lequel les décisions s'appliquent. | Ne fait pas l'objet d'un acte de validation et n'est pas réversible par un simple arbitrage. N'autorise ni conception ni commande. |
+| **Acté** | Décision formellement validée par l'instance indiquée. | Peut être commandé et livré. |
+| **Acté (principe)** | Approche retenue, modalités non arrêtées. La **Portée est obligatoire** dans la fiche. | **Autorise la conception, pas la commande.** |
+| **Orientation à confirmer** | Position issue d'un échange, sous réserve de validation ou de faisabilité. | Ne constitue pas un engagement de réalisation. |
+| **Arbitrage ouvert** | Point à trancher, avec propriétaire et instance à nommer. | Bloque le chiffrage ou la conception ; ne doit pas être présenté comme acquis. |
+
+::: {.callout-important title="Garde-fou lecture"}
+« **Acté (principe)** » autorise la conception, pas la commande. Toute entrée portant ce statut doit comporter une **Portée** explicite, sinon elle est réputée incomplète et ne peut alimenter le CCF.
+:::
+
+## Gabarit d'une entrée
+
+Chaque entrée du journal porte les champs suivants, renseignés une seule fois dans sa fiche :
+
+> **Date · Question à trancher · Décision retenue · Motif et alternatives écartées · Valideur · Impacts (périmètre / coût / délai) · Source · Statut · Décision remplacée**
+
+Lorsqu'une information n'a pas été retrouvée, elle est écrite explicitement (« non renseigné dans la source », « validation finale non retrouvée ») : aucune case n'est laissée vide.
 
 ---
 
+# Registre synoptique
 
+Tableau réduit à cinq colonnes pour la lecture transversale. Les neuf champs figurent dans les fiches.
 
+| ID | Date (échange) | Question à trancher | Statut | Décision remplacée |
+|---|---|---|---|---|
+| C01 | mars–juin 2026 | Portage, responsabilités et pouvoirs d'arbitrage | Cadrage explicité | Sans objet |
+| C02 | avril–août 2026 | Finalité prioritaire de l'outil | Cadrage explicité | Sans objet |
+| C03 | mai–juin 2026 | Exclusions fonctionnelles de la Phase A | Cadrage explicité | Sans objet |
+| D01 | 13/03/2026 | Unité de gestion de référence | Acté | Sans objet |
+| D02 | 06/04/2026 | Approche multicritère | Acté (principe) | Sans objet |
+| D03 | 08/04/2026 | Découpage initial en 3 interfaces | Acté (principe) | Remplacée par D04 / juillet |
+| D04 | 14/04/2026 — juillet 2026 | Rationalisation vers une application principale + services | Orientation à confirmer | Remplace D03 |
+| D05 | date non renseignée dans la source | Socle technique open source | Acté — **date et valideur à retrouver** | Sans objet |
+| D06 | 26/06/2026 | Exclusion des données brutes sensibles | Acté | Sans objet |
+| O01 | juin–août 2026 | Socle V1 vs options et V2 | Orientation à confirmer | Sans objet |
+| O02 | juin 2026 | Séparation information / multicritère | Acté (principe) | Sans objet |
+| O03 | juillet–août 2026 | Forme du résultat multicritère | Orientation à confirmer | Sans objet |
+| O04 | juillet → août 2026 | Règles de pondération | Orientation à confirmer | Amendement successif de D02 |
+| O05 | août 2026 | Garanties méthodologiques du multicritère | Arbitrage ouvert | Sans objet |
+| O06 | août 2026 | Responsabilité ŒIL / DAVAR sur le multicritère | Orientation à confirmer | Sans objet |
+| O07 | juillet 2026 | Portée de la liste d'indicateurs | Acté (principe) | Sans objet |
+| O08 | juin–juillet 2026 | Format du livrable indicateurs | Acté (exécuté) | Sans objet |
+| O09 | juin 2026 | Référentiel des captages pour BD-LISA | Acté | Sans objet |
+| O10 | juin 2026 | Données indisponibles ou insuffisantes | Cadrage explicité | Sans objet |
+| O11 | août 2026 | Occupation du sol et qualification | Orientation à confirmer | Sans objet |
+| O12 | — | Limite de la prestation AMOA | Orientation à confirmer | Sans objet |
+| O13 | — | Répartition interne / prestataire | Arbitrage ouvert | Sans objet |
+| O14 | — | Évolution des livrables (CDC évolutif) | Orientation à confirmer | Sans objet |
+| O15 | — | Planning et charge | Arbitrage ouvert | Sans objet |
+| O16 | septembre 2026 | Suites de l'atelier de septembre | Arbitrage ouvert — validation finale non retrouvée | Sans objet |
+| A01 | — | Unités de distribution | Arbitrage ouvert | Sans objet |
+| A02 | — | Comparabilité territoriale | Arbitrage ouvert | Sans objet |
+| A03 | — | Unités spatiales et agrégation | Arbitrage ouvert | Sans objet |
+| A04 | — | Module multicritère : inclusion, chiffrage, calendrier | Arbitrage ouvert | Sans objet |
 
+: Registre synoptique des entrées du journal HydroScope {.striped .hover}
 
+::: {.callout-note title="Trois mentions identiques — module multicritère"}
+Dans le registre, la section architecture et la section multicritère, la mention suivante est reproduite **mot pour mot** :
 
-# Détails des décisions majeures
+> « Module à arbitrer, chiffré séparément en option, hors V1 par défaut. »
+:::
 
-### D01 : Unité de gestion de référence
-- **Décision :** Le **Bassin Versant d’Approvisionnement en Eau Potable (BVAEP)** est retenu comme l'unité de référence principale.
-- **Justification :** C'est le seul périmètre univoque pour tous les ouvrages garantissant la cohérence des analyses entre les acteurs.
-- **Impact technique :** Structuration du modèle de données hiérarchique ($BVAEP \leftrightarrow PP \leftrightarrow Captage$).
+---
 
-:::: {.callout-important title="Décision issue de la réunion du 14 avril 2026"}
+# Cadrage explicité
 
-L'interface PRINCIPALE doit permettre à chaque utilisateur de **définir ses propres pondérations** pour prioriser les bassins versants selon sa stratégie locale. La DAVAR ne souhaite pas imposer une pondération unique aux partenaires.
+Ces entrées fixent le périmètre dans lequel les décisions s'appliquent ; elles ne font pas l'objet d'un acte de validation et ne sont pas réversibles par un arbitrage.
 
-::::
+### C01 — Portage et responsabilités (mars–juin 2026)
 
-### D05 : Exclusion des données brutes sensibles
-- **Décision :** L'interface ne donnera accès qu'à des **indicateurs agrégés**.
-- **Justification :** Protection de la confidentialité des données physico-chimiques, météorologiques ou de recensement des partenaires.
-- **Réf. Source :** Note de cadrage fonctionnelle v0.3.
+- **Date :** mars–juin 2026 (points des 10/03, 13/03, 03/04, 09/04 et 14/04).
+- **Question à trancher :** qui porte le projet, who finance, qui décide à quel niveau ?
+- **Décision retenue :** HydroScope reste un projet de l'**ŒIL**, avec la **DAVAR** comme partenaire fort et financeur. **Marjolaine** est cheffe de projet ; **Hugo** intervient en AMOA. Les décisions opérationnelles relèvent du **COPRO**, les arbitrages stratégiques du **COPIL**.
+- **Motif et alternatives écartées :** cadre réaffirmé lors des points de mars et d'avril ; aucune répartition alternative du portage n'est documentée. L'articulation précise des pouvoirs d'arbitrage n'est pas encore formalisée.
+- **Valideur :** instance émettrice (COPIL 13/03, COPRO 09/04) ; validation formelle de l'articulation COPRO/COPIL non retrouvée.
+- **Impacts :** périmètre — stabilité du portage ; coût — financement DAVAR ; délai — sans objet.
+- **Source :** `réunion.txt` (réunions 1, 2, 4, 5, 6), `tableau arbitrage.xlsx`.
+- **Statut :** Cadrage explicité — cadre explicité, articulation des pouvoirs d'arbitrage à formaliser.
+- **Décision remplacée :** sans objet.
 
-# Points en attente d'arbitrage (@todo)
-Conformément au planning macro, certains points doivent être tranchés lors des ateliers de fin Avril / début Mai 2026 :
+### C02 — Finalité prioritaire (avril–août 2026)
 
-*   [ ] **Détails de l'historisation :** Définir la profondeur historique minimale (5 ou 10 ans).
-*   [ ] **Pondération dynamique :** Clarifier les métriques et coefficients pour chaque indicateur avec la DAVAR.
-*   [ ] **Canaux d'alerte :** Validation des modes de notification (Email, bandeau, notification in-app).
+- **Date :** avril–août 2026.
+- **Question à trancher :** que doit faire l'outil en priorité ?
+- **Décision retenue :** centrer HydroScope sur **l'information et l'aide à la décision concernant les captages AEP existants et leurs bassins versants**. La recherche de nouvelles ressources, la prospective hors de ces bassins et les usages plus généraux constituent des **extensions possibles**, pas le cœur initial.
+- **Motif et alternatives écartées :** la finalité « captages existants + bassins » est réaffirmée d'avril à août ; les extensions ne sont pas écartées, elles sont **différées hors cœur initial**.
+- **Valideur :** ŒIL / COPIL ; cadrage réaffirmé, pas acté par une décision distincte.
+- **Impacts :** périmètre — cœur de l'outil borné ; coût — extensions non financées en Phase A ; délai — sans objet.
+- **Source :** échanges avril–août, notes de cadrage fonctionnel.
+- **Statut :** Cadrage explicité — cadrage réaffirmé.
+- **Décision remplacée :** sans objet.
 
+### C03 — Exclusions fonctionnelles (mai–juin 2026)
+
+- **Date :** mai–juin 2026.
+- **Question à trancher :** qu'est-ce qui est explicitement hors du projet ?
+- **Décision retenue :** ne pas traiter la **facturation**, l'**instruction réglementaire des PPE** ni la **modélisation hydraulique des réseaux**. La **sensibilisation narrative grand public** relève plutôt de **SOURCE**.
+- **Motif et alternatives écartées :** ces fonctions relèvent d'autres dispositifs ou d'autres phases ; la sensibilisation est réorientée vers SOURCE plutôt que supprimée.
+- **Valideur :** ŒIL / DAVAR ; instance de validation formelle non retrouvée.
+- **Impacts :** périmètre — exclusions opposables au CCF ; coût — options non financées ; délai — sans objet.
+- **Source :** atelier métiers du 21/05, bilatérales DIMENC (02/06), Province Sud (22/06), SIVOM et EAUNC (24–26/06).
+- **Statut :** Cadrage explicité — périmètre annoncé.
+- **Décision remplacée :** sans objet.
+
+### O10 — Données indisponibles ou insuffisantes (juin 2026)
+
+- **Date :** juin 2026.
+- **Question à trancher :** quelles données sont écartées à ce stade, et à quel titre ?
+- **Décision retenue :** mettre à l'écart la **qualité de l'eau** et le **niveau des nappes**, faute de données disponibles ou suffisantes. La **pluviométrie** est seulement **maintenue hors multicritère** : elle n'est pas exclue du projet.
+- **Motif et alternatives écartées :** deux traitements distincts ne doivent pas être confondus — exclusion de démarrage pour les premières, simple maintien hors multicritère pour la pluviométrie. L'intégration en V1 des données de qualité de l'eau est écartée à ce stade.
+- **Valideur :** ŒIL / DAVAR ; périmètre de démarrage à formaliser.
+- **Impacts :** périmètre — jeu de données V1 réduit ; coût — pas d'acquisition prévue ; délai — réévaluation non datée.
+- **Source :** COPRO point indicateur du 26/06, bilatérale EAUNC du 26/06.
+- **Statut :** Cadrage explicité — périmètre de démarrage à formaliser.
+- **Décision remplacée :** sans objet.
+
+---
+
+# Décisions actées
+
+### D01 — Unité de gestion de référence
+
+- **Date :** 13/03/2026.
+- **Question à trancher :** quelle unité de gestion sert de référence principale ?
+- **Décision retenue :** le **Bassin Versant d'Approvisionnement en Eau Potable (BVAEP)** est l'unité de référence principale. Structuration hiérarchique $BVAEP \leftrightarrow PP \leftrightarrow Captage$.
+- **Motif et alternatives écartées :** seul périmètre univoque pour tous les ouvrages, garantissant la cohérence des analyses entre acteurs. La ligne « Captage comme unité de gestion de référence » du tableur est un amendement d'atelier (`id parent amendé = 3`, statut `atelier`) : **elle ne remplace pas D01** et renvoie à l'arbitrage ouvert A03.
+- **Valideur :** **COPIL** (13/03/2026).
+- **Impacts :** périmètre — référence structurante ; coût — modèle de données hiérarchique ; délai — sans objet.
+- **Source :** `tableau arbitrage.xlsx` (ligne 1), `réunion.txt` réunion 2, note de cadrage.
+- **Statut :** **Acté**.
+- **Décision remplacée :** sans objet.
+
+### D02 — Approche multicritère
+
+- **Date :** 06/04/2026 (callout du 14/04, puis juillet–août 2026).
+- **Question à trancher :** l'analyse multicritère est-elle retenue comme approche, et que couvre-t-elle ?
+- **Décision retenue :** adoption d'une **approche multicritère pondérée** comme méthode. **Portée : méthode uniquement — hors livrable V1.** Le module reste à arbitrer, chiffré séparément en option, éventuellement différé.
+- **Motif et alternatives écartées :** la DAVAR ne souhaite pas imposer une pondération unique aux partenaires (14/04) ; les modalités évoluent en juillet puis août (voir O03/O04). Le score synthétique unique est écarté au profit d'un classement (voir O03). Le déclassement par le **pire indicateur** et le **requêtage avancé** sont des alternatives étudiées, **non retenues**.
+- **Valideur :** **COPRO** (06/04/2026) pour le principe ; modalités non validées.
+- **Impacts :** périmètre — méthode retenue, livrable non commandé ; coût — **chiffrage séparé en option** ; délai — réalisation différable.
+- **Source :** `tableau arbitrage.xlsx` (ligne 2), COPRO du 09/04, bilatérale DAVAR du 24/04, réunion du 14/04.
+- **Statut :** **Acté (principe)** — Portée obligatoire : *« Module à arbitrer, chiffré séparément en option, hors V1 par défaut. »*
+- **Décision remplacée :** sans objet (amendée par O03 et O04).
+
+### D03 — Découpage initial en trois interfaces
+
+- **Date :** 08/04/2026.
+- **Question à trancher :** comment structurer les interfaces ?
+- **Décision retenue (historique) :** création de **3 interfaces distinctes** (Expert, Partenaire, Public).
+- **Motif et alternatives écartées :** choix initial de cadrage, rapidement rationalisé : le découpage en trois interfaces distinctes est écarté au profit d'une application principale et de services associés. **D03 ne doit pas être lue comme un engagement de livraison.**
+- **Valideur :** **ŒIL** (08/04/2026) ; instance vide dans le tableur d'origine, correction documentée.
+- **Impacts :** périmètre — remplacée par D04 ; coût — doublage d'écrans à éviter ; délai — sans objet.
+- **Source :** `tableau arbitrage.xlsx` (ligne 3), réunion du 14/04.
+- **Statut :** **Acté (principe)** — portée historique, **remplacée**.
+- **Décision remplacée :** **remplacée par D04 (14/04) et par l'orientation de juillet** ; motif : « 3 interfaces distinctes écartées ».
+
+### D05 — Socle technique open source
+
+- **Date :** **non renseignée dans la source** (`xxxx` dans le fichier d'origine) — à retrouver avant publication.
+- **Question à trancher :** sur quel socle technique reposer le dispositif ?
+- **Décision retenue :** choix d'un **socle open source**.
+- **Motif et alternatives écartées :** les pistes techniques discutées dans les échanges ne valent pas sélection définitive de composants ; seul le principe du socle open source est consigné.
+- **Valideur :** ŒIL selon le tableau d'origine ; **validation et date à retrouver**.
+- **Impacts :** périmètre — socle technique ; coût — à préciser ; délai — sans objet.
+- **Source :** `tableau arbitrage.xlsx` (ligne 5) ; date et pièce justificative non retrouvées.
+- **Statut :** **Acté** — sous réserve de correction de la date et du valideur.
+- **Décision remplacée :** sans objet.
+
+### D06 — Exclusion des données brutes sensibles
+
+- **Date :** 26/06/2026 (réunion du 14/04 pour le principe d'accès aux données).
+- **Question à trancher :** quelles données sont accessibles dans l'interface ?
+- **Décision retenue :** l'interface ne donne accès qu'à des **indicateurs agrégés**. Les données brutes physico-chimiques, météorologiques ou de recensement des partenaires ne sont pas exposées.
+- **Motif et alternatives écartées :** protection de la confidentialité des partenaires. L'accès aux données brutes est écarté. **Précision :** la pluviométrie n'est pas exclue du projet pour autant ; elle est seulement maintenue hors multicritère (voir O10).
+- **Valideur :** ŒIL ; instance de validation formelle non retrouvée.
+- **Impacts :** périmètre — indicateurs agrégés seulement ; coût — traitements d'agrégation à prévoir ; délai — sans objet.
+- **Source :** note de cadrage fonctionnelle v0.3 ; réunions du 14/04 et du 26/06 (ancien ID dupliqué « D05 » dans le fichier d'origine).
+- **Statut :** **Acté**.
+- **Décision remplacée :** sans objet (ancienne entrée dupliquée sous l'ID D05, renumerotée D06).
+
+### O02 — Séparation information / multicritère
+
+- **Date :** juin 2026.
+- **Question à trancher :** la consultation des indicateurs doit-elle dépendre du module multicritère ?
+- **Décision retenue :** le **tableau de bord et la consultation des indicateurs ont une valeur propre**. Tous les indicateurs affichés ne doivent pas nécessairement entrer dans une analyse multicritère.
+- **Motif et alternatives écartées :** l'information ne doit pas être conditionnée à la réalisation du module d'analyse ; la fusion des deux fonctionnalités est écartée.
+- **Valideur :** COPRO point indicateur du 26/06 ; principe partagé.
+- **Impacts :** périmètre — socle information autonome ; coût — évite de bloquer la V1 sur le chiffrage multicritère ; délai — sécurise la livraison du socle.
+- **Source :** COPRO du 26/06, atelier métiers du 21/05.
+- **Statut :** **Acté (principe)** — Portée : « s'applique au socle d'information, indépendamment du module multicritère ».
+- **Décision remplacée :** sans objet.
+
+### O08 — Format du livrable indicateurs
+
+- **Date :** juin–juillet 2026.
+- **Question à trancher :** sous quelle forme livrer les indicateurs ?
+- **Décision retenue :** retenir un **tableau synthétique** pour la lecture transversale, tout en conservant les **fiches détaillées** utiles à la documentation. Distinguer les objectifs **informatifs** et **multicritères**. Suppression du champ **« priorité »** (ambigu : priorité de détection, de pondération ou de calendrier).
+- **Motif et alternatives écartées :** un format unique ne servait ni la lecture transversale ni la documentation ; le champ « priorité » est supprimé plutôt que réinterprété. Le détail des corrections des fiches est hors du journal.
+- **Valideur :** ŒIL / DAVAR ; modifications réalisées ou annoncées.
+- **Impacts :** périmètre — livrable en deux niveaux de lecture ; coût — sans objet ; délai — **la validation finale du livrable est à distinguer du déclenchement du versement**.
+- **Source :** livrable indicateurs, COPRO du 26/06, réunion du 24/04.
+- **Statut :** **Acté (exécuté)** — validation finale à distinguer du versement.
+- **Décision remplacée :** sans objet.
+
+### O09 — Référentiel des captages
+
+- **Date :** juin 2026.
+- **Question à trancher :** quelle liste utiliser pour le croisement avec la BD-LISA ?
+- **Décision retenue :** utiliser la **liste du Service de l'eau de la DAVAR**, plutôt que l'extraction **Géorep**, jugée incomplète et non actualisée.
+- **Motif et alternatives écartées :** l'extraction Géorep est écartée pour cause d'incomplétude et d'obsolescence. Le désaccord doit rester visible si la liste DAVAR n'est pas encore formalisée ou partageable.
+- **Valideur :** ŒIL / DAVAR (choix explicite).
+- **Impacts :** périmètre — référentiel unique ; coût — mise à disposition de la liste à vérifier ; délai — dépend de la disponibilité de la liste.
+- **Source :** échanges de juin 2026, préparation OS1.
+- **Statut :** **Acté** — choix explicite.
+- **Décision remplacée :** sans objet.
+
+---
+
+# Orientations à confirmer
+
+Aucune des entrées de cette section ne constitue un engagement de réalisation.
+
+### O01 — Socle V1, options et V2
+
+- **Date :** juillet–août 2026.
+- **Question à trancher :** qu'est-ce qui entre dans le socle, qu'est-ce qui est reporté ?
+- **Décision retenue (proposition) :** socle V1 = **indicateurs, actualisation, historique, analyse des changements**. Compléments : **notifications, signalements, suivi terrain, IA et analyses avancées**. Chaque inclusion, exclusion ou report est journalisé avec sa raison : **coût, utilité, maintenance, maturité**.
+- **Motif et alternatives écartées :** les compléments sont écartés du socle pour raison de coût, d'utilité à démontrer, de maintenance ou de maturité insuffisante — pas rejetés définitivement. Le module multicritère relève d'un chiffrage séparé, pas du socle : *« Module à arbitrer, chiffré séparément en option, hors V1 par défaut. »*
+- **Valideur :** ŒIL / DAVAR — **découpage à valider fonction par fonction**.
+- **Impacts :** périmètre — socle borné ; coût — options chiffrées à part ; délai — reports à planifier.
+- **Source :** point d'avancement du 20/07, échanges d'août.
+- **Statut :** **Orientation à confirmer**.
+- **Décision remplacée :** sans objet.
+
+### O03 — Forme du résultat multicritère
+
+- **Date :** juillet–août 2026.
+- **Question à trancher :** le module produit-il une note ou un classement ?
+- **Décision retenue (proposition) :** passage de l'idée d'un **score synthétique** à un **« explorateur de priorisation »** produisant un **classement plutôt qu'une note**.
+- **Motif et alternatives écartées :** le score synthétique est écarté au motif qu'il agrège arbitrairement des dimensions hétérogènes ; le déclassement par le pire indicateur et le requêtage avancé restent des alternatives étudiées, non retenues.
+- **Valideur :** DAVAR (méthode) / ŒIL (usages) — à valider.
+- **Impacts :** périmètre — résultat présenté comme classement ; coût — module à arbitrer ; délai — sans objet.
+- **Source :** échanges de juillet et août 2026.
+- **Statut :** **Orientation à confirmer**.
+- **Décision remplacée :** amendement de D02 (remplace la notion de score synthétique).
+
+### O04 — Règles de pondération
+
+- **Date :** juillet → août 2026.
+- **Question à trancher :** qui modifie les poids, et dans quel cadre ?
+- **Décision retenue (proposition) :** en **juillet**, poids internes fixés dans le projet et **quatre familles ajustables** ; en **août**, **tous les poids modifiables**, avec **jeux de référence documentés**.
+- **Motif et alternatives écartées :** la position de juillet est écartée au profit de la souplesse d'août, sous réserve de cadrage documenté. Le callout du 14/04 (« chaque utilisateur définit ses propres pondérations ») est une **position de principe de la DAVAR**, pas une validation : il ne fige pas les coefficients.
+- **Valideur :** DAVAR pour la méthode ; ŒIL pour les usages ; **arbitrage final non acté**.
+- **Impacts :** périmètre — changement de responsabilité entre ŒIL et DAVAR ; coût — documentation des jeux de référence à prévoir ; délai — dépend de la validation.
+- **Source :** réunion du 14/04, échanges de juillet et août 2026.
+- **Statut :** **Orientation à confirmer** — deux versions successives, non concurrentes à ce stade.
+- **Décision remplacée :** amendement successif de D02.
+
+### O06 — Responsabilité ŒIL / DAVAR sur le multicritère
+
+- **Date :** août 2026.
+- **Question à trancher :** qui porte quoi dans le module multicritère ?
+- **Décision retenue (proposition) :** **ŒIL** sur les indicateurs, les usages et les conclusions ; **DAVAR** sur la méthode de hiérarchisation, son animation et la documentation des pondérations.
+- **Motif et alternatives écartées :** répartition proposée en août pour clarifier les responsabilités ; aucune répartition alternative n'est clôturée. À noter : si un utilisateur modifie les poids, la responsabilité de la cohérence finale n'est pas tranchée.
+- **Valideur :** ŒIL / DAVAR — **répartition proposée à valider**.
+- **Impacts :** périmètre — contrat de gouvernance ; coût — animation et documentation à charge de la DAVAR ; délai — sans objet.
+- **Source :** échanges d'août 2026.
+- **Statut :** **Orientation à confirmer**.
+- **Décision remplacée :** sans objet.
+
+### O07 — Portée de la liste d'indicateurs
+
+- **Date :** juillet 2026.
+- **Question à trancher :** la liste d'indicateurs engage-t-elle leur implémentation ?
+- **Décision retenue :** la liste est un **inventaire de potentiels**, « plutôt exhaustif qu'engageant ». Trois objets sont séparés : **inventaire**, **sélection V1**, **participation au multicritère**.
+- **Motif et alternatives écartées :** une liste exhaustive lue comme périmètre V1 ferait engager le prestataire sur des indicateurs non retenus. L'engagement global est écarté.
+- **Valideur :** ŒIL / DAVAR ; orientation partagée.
+- **Impacts :** périmètre — inventaire non engageant ; coût — évite un chiffrage sur l'ensemble ; délai — sans objet.
+- **Source :** livrable indicateurs, échanges de juillet 2026.
+- **Statut :** **Acté (principe)** — Portée : « inventaire non engageant ; sélection V1 et participation au multicritère à distinguer ».
+- **Décision remplacée :** sans objet.
+
+### O11 — Occupation du sol et qualification
+
+- **Date :** août 2026.
+- **Question à trancher :** quelles sources d'occupation du sol utiliser, et qualifier ou non Dynamic World en Nouvelle-Calédonie ?
+- **Décision retenue (proposition) :** rôles envisagés du **MOSS 2014**, de **Dynamic World** et de **TMF**. La **qualification de Dynamic World en Nouvelle-Calédonie ne sera pas réalisée dans Hydroscope** ; ses limites doivent être portées à la connaissance des utilisateurs.
+- **Motif et alternatives écartées :** la qualification est écartée explicitement pour éviter d'afficher une donnée non validée territorialement ; les sources restent à arrêter.
+- **Valideur :** ŒIL / DAVAR — choix définitif des sources encore ouvert.
+- **Impacts :** périmètre — occupation du sol sans qualification NC ; coût — sans objet ; délai — dépend du choix des sources.
+- **Source :** préparation OS1, échanges d'août 2026.
+- **Statut :** **Orientation à confirmer** — qualification exclue explicitement, sources encore ouvertes.
+- **Décision remplacée :** sans objet.
+
+### O04bis — Interfaces : application principale et profils
+
+- **Date :** 14/04/2026 — juillet 2026.
+- **Question à trancher :** conserver trois interfaces ou rationaliser ?
+- **Décision retenue (proposition) :** passage des trois interfaces initiales à **une application principale gestionnaire/partenaire et des services associés**. En juillet, une **interface commune avec fonctions avancées accessibles par profil** est privilégiée, **sous réserve de faisabilité**.
+- **Motif et alternatives écartées :** le maintien de trois interfaces distinctes est écarté (D03 remplacée). La solution à profils est privilégiée mais non validée ; la faisabilité reste à démontrer.
+- **Valideur :** atelier du 14/04 et échanges de juillet ; **aucune architecture définitivement validée retrouvée**.
+- **Impacts :** périmètre — une application + services ; coût — à chiffrer sur la base retenue ; délai — dépend de l'étude de faisabilité.
+- **Source :** `tableau arbitrage.xlsx` (ligne 4, instance et statut vides dans l'original), réunion du 14/04, point du 20/07. Voir D04 dans le registre.
+- **Statut :** **Orientation à confirmer** — sous réserve de faisabilité.
+- **Décision remplacée :** **remplace D03**.
+
+### O12 — Limite de la prestation AMOA
+
+- **Date :** non renseignée dans la source.
+- **Question à trancher :** quel périmètre pour la prestation d'AMOA ?
+- **Décision retenue (proposition) :** demande de **Fabien** de recentrer la prestation sur le **fonctionnel**, avec un **CDC léger sur la technique**.
+- **Motif et alternatives écartées :** les pistes techniques discutées dans les échanges ne valent pas sélection définitive de composants.
+- **Valideur :** Fabien / ŒIL — demande, pas validation actée.
+- **Impacts :** périmètre — AMOA recentré sur le fonctionnel ; coût — CDC allégé sur la technique ; délai — sans objet.
+- **Source :** échanges non datés retrouvés dans les éléments consultés.
+- **Statut :** **Orientation à confirmer**.
+- **Décision remplacée :** sans objet.
+
+### O14 — Évolution des livrables
+
+- **Date :** non renseignée dans la source.
+- **Question à trancher :** comment documenter le cadrage fonctionnel ?
+- **Décision retenue (proposition) :** intégrer le **cadrage fonctionnel évolutif au CDC**, plutôt que maintenir des notes autonomes par interface.
+- **Motif et alternatives écartées :** le maintien de notes séparées par interface est écarté parce qu'il favorise la divergence entre le CDC et les notes.
+- **Valideur :** ŒIL / Fabien — orientation non validée formellement.
+- **Impacts :** périmètre — document unique ; coût — rédaction consolidée ; délai — sans objet.
+- **Source :** échanges non datés retrouvés dans les éléments consultés.
+- **Statut :** **Orientation à confirmer**.
+- **Décision remplacée :** sans objet.
+
+---
+
+# Arbitrages en attente
+
+Cette liste est distincte du journal des décisions : aucune entrée ci-dessous n'est un engagement de réalisation. Les propriétaires et instances sont à nommer ; les pièces justificatives à retrouver sont signalées.
+
+### O05 — Garanties méthodologiques du multicritère
+
+- **Date :** août 2026.
+- **Question à trancher :** quelles garanties avant d'acter le module ?
+- **Décision retenue :** aucune garantie arrêtée. Choix restant à faire sur la **normalisation**, les **données manquantes**, les **dépendances et doubles comptages**, les **combinaisons incohérentes**, et l'éventuelle **saisine du conseil scientifique**.
+- **Motif et alternatives écartées :** le conseil scientifique n'est qu'une piste évoquée, sans mandat retrouvé ; son rôle consultatif ou décisionnel n'est pas fixé.
+- **Valideur :** à nommer (DAVAR / ŒIL / COPIL).
+- **Impacts :** périmètre — méthode non figée ; coût — non chiffré ; délai — bloquant pour la commande du module.
+- **Source :** échanges d'août 2026.
+- **Statut :** **Arbitrage ouvert**.
+- **Décision remplacée :** sans objet.
+
+### O13 — Répartition interne / prestataire
+
+- **Date :** non renseignée dans la source.
+- **Question à trancher :** qui produit le modèle, les traitements et les interfaces, et qui assure la maintenance ?
+- **Décision retenue :** aucune clôture nette. Plusieurs répartitions sont envisagées sans accord final.
+- **Motif et alternatives écartées :** variables : production interne ou par prestataire, maintenance interne ou externe. Aucune n'est écartée formellement.
+- **Valideur :** à nommer (ŒIL / DAVAR / COPIL).
+- **Impacts :** périmètre — responsabilités à fixer ; coût — directement lié au choix ; délai — dépend de la décision.
+- **Source :** échanges non datés retrouvés dans les éléments consultés.
+- **Statut :** **Arbitrage ouvert**.
+- **Décision remplacée :** sans objet.
+
+### O15 — Planning et charge
+
+- **Date :** non renseignée dans la source.
+- **Question à trancher :** quelles dates et quelle charge sont effectivement revalidées ?
+- **Décision retenue :** consigner uniquement les **dates revalidées**, les **reports acceptés** et les **extensions autorisées**. Les alertes de charge et les demandes de réaffectation d'heures ne constituent pas, seules, un accord.
+- **Motif et alternatives écartées :** les demandes de réaffectation seules sont écartées comme preuve d'accord ; aucun report n'est acté sans validation.
+- **Valideur :** à nommer (cheffe de projet / COPIL).
+- **Impacts :** périmètre — sans objet ; coût — charge à arbitrer ; délai — dates à revalider.
+- **Source :`réunion.txt`** (points de suivi, dernier du 20/07), planning macro.
+- **Statut :** **Arbitrage ouvert**.
+- **Décision remplacée :** sans objet.
+
+### O16 — Suites de l'atelier de septembre
+
+- **Date :** septembre 2026.
+- **Question à trancher :** quels résultats de l'atelier modifient effectivement le CDC, qui les valide, et quelles questions sont renvoyées en groupes de travail ?
+- **Décision retenue :** aucune validation finale retrouvée dans les éléments consultés. Les réorientations ne doivent pas être présentées comme acquises.
+- **Motif et alternatives écartées :** les résultats non validés sont écartés comme actes ; ils restent tracés comme orientations ou questions renvoyées.
+- **Valideur :** validation finale **non retrouvée** ; à rechercher (Marjolaine / Hugo / DAVAR).
+- **Impacts :** périmètre — réorientations éventuelles ; coût — non chiffré ; délai — dépend de la validation.
+- **Source :** atelier de septembre 2026 ; pièce justificative non retrouvée.
+- **Statut :** **Arbitrage ouvert — validation finale non retrouvée**.
+- **Décision remplacée :** sans objet.
+
+### A01 — Unités de distribution
+
+- **Date :** non renseignée dans la source.
+- **Question à trancher :** comment définir les unités de distribution, leurs accès et autorisations, leurs liens avec les captages, et empêcher le double comptage des populations ?
+- **Décision retenue :** aucune.
+- **Motif et alternatives écartées :** le double comptage des populations fausse les indicateurs agrégés (voir D06) ; aucune règle anti-double comptage n'est arrêtée.
+- **Valideur :** à nommer (COPRO ou groupe de travail DAVAR).
+- **Impacts :** périmètre — prérequis au tableau de bord ; coût — bloque le chiffrage ; délai — dépend de l'arbitrage.
+- **Source :** échanges de juin–août 2026.
+- **Statut :** **Arbitrage ouvert** — prérequis bloquant.
+- **Décision remplacée :** sans objet.
+
+### A02 — Comparabilité territoriale
+
+- **Date :** non renseignée dans la source.
+- **Question à trancher :** privilégier des données homogènes ou accepter une richesse inégale selon les provinces ?
+- **Décision retenue :** aucune. Option envisagée : accepter la richesse inégale **en rendant les lacunes visibles** plutôt qu'en les masquant.
+- **Motif et alternatives écartées :** l'homogénéité forcée peut exclure des données utiles ; l'inégalité non signalée rend les indicateurs comparés à tort entre provinces.
+- **Valideur :** à nommer (DAVAR / ŒIL / conseil scientifique éventuel).
+- **Impacts :** périmètre — règle de comparaison ; coût — traitements de visibilité des lacunes ; délai — dépend de l'arbitrage.
+- **Source :** bilatérales Province Sud (22/06) et partenaires (21/05).
+- **Statut :** **Arbitrage ouvert**.
+- **Décision remplacée :** sans objet.
+
+### A03 — Unités spatiales et agrégation
+
+- **Date :** non renseignée dans la source.
+- **Question à trancher :** quelles unités spatiales retenir (captage, bassin versant, PPE, maille), quel système (H3 ou autre), et quelles règles de passage entre échelles ?
+- **Décision retenue :** aucune. D01 (BVAEP) reste l'unité de gestion de référence, mais les règles d'agrégation ne sont pas fixées.
+- **Motif et alternatives écartées :** la ligne « Captage comme unité de gestion de référence » du tableur est un amendement d'atelier (`statut : atelier`) : alternative envisagée, non retenue. H3 est une piste parmi d'autres.
+- **Valideur :** à nommer (COPIL pour le principe, groupe de travail DAVAR pour les règles).
+- **Impacts :** périmètre — cohérence avec D01 et le référentiel O09 ; coût — modélisation des passages d'échelle ; délai — dépend de l'arbitrage.
+- **Source :** `tableau arbitrage.xlsx` (ligne amendée), échanges de juin 2026.
+- **Statut :** **Arbitrage ouvert** — prérequis bloquant.
+- **Décision remplacée :** sans objet.
+
+### A04 — Module multicritère : inclusion, chiffrage, calendrier
+
+- **Date :** avril–août 2026.
+- **Question à trancher :** le module est-il commandé en V1, chiffré en option, ou différé ?
+- **Décision retenue :** aucune décision d'inclusion. **« Module à arbitrer, chiffré séparément en option, hors V1 par défaut. »** D02 reste `Acté (principe)` : l'approche est retenue, le livrable ne l'est pas.
+- **Motif et alternatives écartées :** raisons de report : coût, utilité, maintenance, maturité. L'inclusion par défaut en V1 est écartée. Le déclassement par le pire indicateur et le requêtage avancé sont des alternatives étudiées, non retenues.
+- **Valideur :** à nommer (COPIL pour le chiffrage, DAVAR pour la méthode).
+- **Impacts :** périmètre — hors V1 par défaut ; coût — chiffrage séparé ; délai — différé.
+- **Source :** COPRO du 09/04, callout du 14/04, échanges de juillet et août 2026.
+- **Statut :** **Arbitrage ouvert**.
+- **Décision remplacée :** sans objet.
+
+### Anciens points `@todo` redistribués
+
+Les trois cases de l'ancienne section `@todo` (fin avril/début mai) sont requalifiées, non recopiées :
+
+- **Historisation — profondeur minimale (5 ou 10 ans) :** arbitrage ouvert non daté, à rattacher à O01.
+- **Pondération dynamique — métriques et coefficients avec la DAVAR :** orientation à confirmer, rattachée à O04.
+- **Canaux d'alerte (email, bandeau, in-app) :** déjà reportés en options/V2 par O01 ; **ne doivent plus figurer comme « en attente »** sous peine de contredire le découpage V1/V2.

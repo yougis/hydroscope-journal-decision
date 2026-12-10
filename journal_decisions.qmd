@@ -1,0 +1,89 @@
+---
+title: "Projet HydroScope"
+subtitle: "Journal des décisions — Synthèse consolidée de la Phase A"
+date: 2026-12-09
+---
+HydroScope — Journal des décisions fonctionnelles
+
+Synthèse fonctionnelle de la Phase A — état documentaire au 9 décembre 2026.
+Relecture de cohérence : 10 décembre 2026.
+
+Les échanges datés cités ci-dessous documentent principalement la période de mars à septembre 2026. La date d’état documentaire ne vaut pas confirmation que toutes les positions ont été revalidées en décembre.
+
+Objet et règles de lecture
+
+Ce journal trace ce qu’HydroScope doit faire, avec quelles données et selon quelles règles. Il alimente le Cahier des Charges Fonctionnel (CCF).
+
+Les sujets contractuels, budgétaires, de planning et d’organisation sont exclus. Deux éléments transversaux sont conservés pour leur effet sur le CCF :
+  • le principe d’ouverture et d’interopérabilité du socle, sans choix détaillé de composants ;
+  • la structuration du référentiel des indicateurs, sans traiter sa réception contractuelle.
+
+Statut	Signification
+Cadrage	Cadre de référence du projet, révisable.
+Validé	Décision explicite et portée documentées. La source et l’autorité de validation doivent être identifiables ; sinon, le statut reste à confirmer.
+Retenu en principe	Approche partagée ou retenue, modalités encore ouvertes.
+À confirmer	Proposition, préférence ou validation insuffisamment établie. Ne remplace pas une décision antérieure.
+Ouvert	Choix restant à faire.
+Historique / remplacé	Position conservée pour mémoire. « Remplacé » n’est utilisé que si le remplacement est établi.
+
+Dates et preuves. La colonne « Échanges documentaires » indique les réunions, courriels ou notes qui fondent ou font évoluer l’entrée. Ce ne sont pas nécessairement des actes de validation.
+
+Une date provenant uniquement du registre fourni est signalée. « Validation non retrouvée » ne signifie pas qu’aucune validation n’a eu lieu.
+
+Les identifiants d’origine sont conservés. C01, O06 et O12 à O16 relèvent d’un autre suivi ; les effets fonctionnels éventuels d’O16 restent mentionnés en section 5.
+
+1. Finalité et périmètre
+
+ID	Échanges documentaires	Fait ou décision	Statut	Reste à préciser
+C02	24/04 — cadrage fonctionnel ; 26/06 — point fiches indicateurs ; 18/08 — préparation OS1	HydroScope informe et aide à la décision sur les captages AEP existants et leurs bassins versants. La recherche de nouvelles ressources et l’analyse de zones hors de ces bassins sont des extensions potentielles.	Cadrage	Ne pas confondre accès éventuel à des données territoriales et engagement à fournir un outil de prospection.
+C03	21/05 — présentation du projet ; 09/06 — réunion de cadrage et données	Hors périmètre annoncé : facturation, instruction réglementaire des PPE, saisie documentaire et modélisation hydraulique des réseaux. La sensibilisation narrative grand public relève plutôt de SOURCE, avec des ponts possibles.	Cadrage	Décrire les liens avec SOURCE s’ils sont retenus, sans réintroduire sa fonction narrative dans HydroScope.
+O01	13/03 — avancement/lancement ; 20/07 — point d’avancement interne ; 04/08 — point prestation et fonctionnalités	Le socle identifié comprend les indicateurs, leur actualisation, leur historique et l’analyse des changements. Notifications, signalements, suivi terrain, IA et analyses avancées sont des compléments à arbitrer.	Retenu en principe pour le socle ; à confirmer pour les compléments	Sélection V1, profondeur historique selon les sources et périmètre des mises à jour automatiques. Ne pas assimiler analyse des changements et notification aux utilisateurs.
+
+2. Consultation, accès et diffusion
+
+ID	Échanges documentaires	Fait ou décision	Statut	Reste à préciser
+O02	26/06 — point fiches indicateurs, accord explicite en séance	La consultation des informations et indicateurs a une valeur propre, indépendante du multicritère. Seul un sous-ensemble des indicateurs participe au calcul.	Retenu en principe	Définir, indicateur par indicateur, l’usage informatif et la participation éventuelle au multicritère.
+D03	08/04, selon le registre fourni ; 09/04 — COPRO présentant les trois interfaces	Découpage initial : expert, partenaire et public. Cette conception est ensuite réorientée vers une application principale et des services associés.	Historique — réorientation documentée	Date initiale et remplacement formel à vérifier. Ne pas conserver trois interfaces comme exigence actuelle par défaut.
+D04	24/04 — cadrage fonctionnel ; 20/07 — point d’avancement interne	Une application principale et des services associés. En juillet, préférence pour une interface commune donnant accès à des fonctions avancées selon le profil, sous réserve de faisabilité.	À confirmer	Architecture fonctionnelle finale, profils, droits et éventuels services distincts.
+D06	09/06 — cadrage et données ; 26/06 — bilatérale EauNC–ŒIL	Pour les données à diffusion limitée, envisager des indicateurs agrégés et des accès par profil. Les exports dépendent des droits. Ce n’est pas une interdiction générale d’accès aux données brutes.	Retenu en principe ; modalités à confirmer	Données concernées, niveaux d’agrégation, droits de consultation et d’export, éventuelles limites de volume.
+D05	21/05 — présentation du projet ; 09/06 — cadrage et données	Orientation explicite vers des technologies libres et open source, avec des flux interopérables. Cette entrée ne fixe pas la liste définitive des composants.	Retenu en principe	Acte de validation initial, exigences de réutilisation et d’interopérabilité à transcrire dans le CCF.
+
+3. Indicateurs, données et unités spatiales
+
+ID	Échanges documentaires	Fait ou décision	Statut	Reste à préciser
+D01	13/03, selon le registre fourni ; 24/04 — cadrage fonctionnel précisant l’entrée par captage	Le registre fourni désigne le BVAEP comme référence de gestion. Le cadrage du 24 avril retient le captage comme point d’entrée de navigation, relié à ses bassins et périmètres de protection ; les résultats recherchés concernent notamment les surfaces d’alimentation.	À confirmer pour la validation initiale du BVAEP ; principe de navigation explicité	Vérifier la pièce du 13 mars. Distinguer référence de gestion, navigation, unité de calcul et restitution. Ne pas supposer une hiérarchie strictement univoque.
+O07	26/06 — point fiches indicateurs ; 16/07 — courriel de Stéphane Balayre sur le livrable	La liste est « plutôt exhaustive qu’engageante ». Distinguer inventaire des possibles, sélection V1 et participation au multicritère.	Retenu en principe	Liste des indicateurs effectivement retenus en V1.
+O08	26/06 — point fiches indicateurs ; 20/07 — point d’avancement et envoi de la version révisée	Tableau synthétique et fiches détaillées sont complémentaires. Les objectifs informatifs et multicritères sont distingués. La suppression du champ « priorité » est annoncée dans la version révisée.	Modification documentée ; validation finale à confirmer	Vérifier le référentiel final. Distinguer suppression du champ ambigu et éventuel besoin de prioriser les développements.
+O09	10/06 — courriel de Marjolaine David, « Retours dernière réunion »	Pour le croisement avec BD-LISA, utiliser la liste du Service de l’eau de la DAVAR plutôt que l’extraction Géorep jugée incomplète et non actualisée.	Choix explicite documenté	Réception et version de la liste. Cette incertitude ne remet pas le choix de source en attente.
+O10	24/04 — cadrage fonctionnel ; 25/06 — retours écrits sur les indicateurs ; 26/06 — point fiches indicateurs et bilatérale EauNC	Qualité de l’eau et niveau des nappes sont écartés au démarrage faute de données adaptées. La pluviométrie peut rester informative, sans participer au multicritère.	Périmètre de démarrage explicité ; pluviométrie à confirmer	Sources, fréquence et forme d’affichage de la pluviométrie ; conditions de réexamen des données écartées.
+O11	24/04 — cadrage fonctionnel ; 25/06 — retours écrits ; 18/08 — préparation OS1	MOSS 2014, Dynamic World et TMF sont envisagés pour des usages distincts. La qualification de Dynamic World en Nouvelle-Calédonie n’est pas prévue dans Hydroscope ; les limites doivent être signalées.	Non-qualification explicitée ; choix des sources à confirmer	Source par indicateur, classes, agrégation temporelle et comparabilité entre sources et millésimes.
+A01	24/04 — cadrage fonctionnel ; 09/06 — cadrage et données ; 26/06 — bilatérale EauNC	Rattacher les informations des unités de distribution aux captages pour caractériser les enjeux AEP. Leur cartographie n’est pas nécessairement requise.	Intention fonctionnelle retenue ; réalisation ouverte	Accès et autorisations, liens captage–distribution, complétude et règles anti-double comptage des populations et infrastructures.
+A02	22/06 — bilatérale Province Sud–ŒIL ; 18/08 — préparation OS1 évoquant les couvertures inégales	Définir les conditions de comparaison lorsque les données sont plus riches dans certaines provinces.	Ouvert	Homogénéité minimale, utilisation de données locales complémentaires et restitution des lacunes.
+A03	24/04 — cadrage fonctionnel ; 22/06 — bilatérale Province Sud ; 17/09 — note vocale après échange téléphonique avec Marjolaine	Articuler captage, bassin, PPE et maille ; définir les règles d’agrégation et de passage entre échelles. H3 reste une piste, pas un choix définitivement arrêté.	Ouvert	Maillage, relations entre objets, propagation des valeurs et traitement des recouvrements. La note du 17 septembre envisage des groupes de travail, sans les acter.
+
+4. Multicritère
+
+ID	Échanges documentaires	Fait ou décision	Statut	Reste à préciser
+D02	06/04, selon le registre fourni ; 09/04 — COPRO ; 24/04 — cadrage fonctionnel ; 09/06 — présentation du projet	Une approche multicritère avec pondérations figure dans la conception du projet. Cela ne valide ni une méthode détaillée ni sa présence ferme en V1.	Retenu en principe ; validation initiale à vérifier	Portée de l’accord initial et méthode finalement retenue, notamment après les réserves de juillet–août.
+A04	20/07 — point d’avancement ; 04/08 — point prestation et fonctionnalités	La présence du module dans la première version reste à arbitrer ; un report est envisagé.	Ouvert	Inclusion en V1 et périmètre fonctionnel exact. Ne pas écrire « hors V1 par défaut » comme une décision déjà acquise.
+O03	21–24/07 — échanges internes sur les alternatives ; 14/08 — proposition écrite de Marjolaine David à la DAVAR	Proposition d’un « explorateur de priorisation », produisant un classement plutôt qu’une note synthétique. Le déclassement par le pire indicateur et le requêtage avancé ont été étudiés, sans sélection ou rejet définitif retrouvé.	À confirmer	Forme du résultat, sens du classement et limites d’interprétation.
+O04	16/07 — courriel de Stéphane Balayre ; 20/07 — discussion interne ; 14/08 — proposition écrite de Marjolaine David	Juillet : poids internes fixés dans le projet, quatre familles ajustables par l’utilisateur. Août : proposition de rendre tous les poids modifiables, avec jeux de référence documentés.	À confirmer	Arbitrage entre ces positions. La proposition d’août ne remplace pas formellement celle de juillet sans validation.
+O05	22/06 — bilatérale Province Sud ; 20/07 — point interne ; 21–24/07 — échanges sur les alternatives ; 14/08 — proposition méthodologique écrite	Garanties à définir : normalisation, données manquantes, dépendances, doubles comptages, combinaisons incohérentes et sensibilité. Une consultation du conseil scientifique est envisagée.	Ouvert	Règles applicables, avertissements et éventuelle validation scientifique.
+O03 / O04 — précisions associées	14/08 — même proposition écrite	Fonction réservée aux utilisateurs experts ; documentation des jeux de référence — méthode, participants, validation — et affichage de la méthode et des pondérations dans les résultats.	À confirmer	Profils autorisés et exigences de traçabilité. À intégrer dans D04 et D06 si cette proposition est validée.
+
+Lecture de la trajectoire. Les réserves de juillet–août portent sur la méthode, la portée des résultats et leurs usages. Elles empêchent de considérer l’approche pondérée initiale comme une méthode détaillée définitivement validée.
+
+5. Points à clore pour le CCF
+  1. Valider le périmètre fonctionnel : socle, compléments, exclusions et perspectives V2.
+  2. Arrêter les indicateurs de la V1 et leurs sources, en distinguant consultation et participation au multicritère.
+  3. Fixer les objets et règles spatiales : référence de gestion, navigation, calcul, restitution, agrégation et comparabilité.
+  4. Décider de l’inclusion du multicritère et de sa méthode. Les données, les unités spatiales et les garanties méthodologiques doivent être examinées conjointement, pas après coup.
+  5. Confirmer l’interface et les droits de consultation, d’analyse et d’export.
+  6. Retrouver les pièces de validation initiales, notamment pour D01 et D02 ; formaliser la portée de D05.
+  7. Intégrer les seules conclusions fonctionnelles validées de l’atelier de septembre. Le courriel de restitution du 18 septembre demande encore si la synthèse des questionnaires doit réorienter le CCF ; il ne documente pas une réorientation validée.
+
+Dépendances à conserver
+  • Définir les canaux d’alerte seulement si les notifications sont retenues.
+  • Définir la profondeur d’historique selon les usages et les données disponibles.
+  • Ne pas confondre choix d’une source, réception des données et validation de leur qualité.
+  • Ne pas confondre une modification réalisée dans un document et sa validation finale.
