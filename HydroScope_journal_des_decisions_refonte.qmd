@@ -1,0 +1,586 @@
+---
+title: "Projet HydroScope"
+subtitle: "Journal des décisions — Synthèse consolidée de la Phase A"
+date: 2026-12-09
+---
+
+# HydroScope — Journal des décisions fonctionnelles
+
+État documentaire au 9 décembre 2026 comprenant les comptes rendus de réunion.
+
+Les échanges datés cités ci-dessous documentent principalement la période de mars à septembre 2026. La date d'état documentaire ne vaut pas confirmation que toutes les positions ont été revalidées en décembre.
+
+## Objet et règles de lecture
+
+Ce journal retrace les décisions et orientations fonctionnelles d'HydroScope, leur origine documentaire, leur statut, leurs évolutions et les points qui restent à arbitrer. Il alimente le Cahier des Charges Fonctionnel (CCF), sans se substituer aux propositions fonctionnelles détaillées de l'AMOA qui y sont décrites dans la version 1.3 du 7 octobre 2026.
+
+Les entrées sont identifées par domaine principal (préfixe) et numérotées selon la chronologie de leurs premiers échanges documentaires :
+
+| Préfixe | Domaine |
+|---|---|
+| **CAD** | Cadrage et périmètre fonctionnel |
+| **ACC** | Accès, interfaces et diffusion |
+| **IND** | Indicateurs, données et unités spatiales |
+| **AMC** | Analyse décisionnelle (multicritère et pondération) |
+| **CCF** | Points à clore et cohérence pour le CCF |
+
+### Règle de validation
+
+- **COPRO / COPIL prévaut** sur toute position antérieure exprimée par email ou en réunion.
+
+- Un échange en réunion ou par email peut être considéré comme **acté** selon sa nature (compte-rendu, accord explicite en séance, note interne validée).
+
+- Lorsqu'une instance ultérieure tranche une question déjà abordée, la position antérieure devient **Historique / remplacé** et le nouveau point porte la décision.
+
+### Statuts
+
+| Statut | Signification |
+|---|---|
+| **Cadrage** | Cadre de référence du projet, révisable. |
+| **Validé** | Décision explicite dont la portée est établie par une source identifiable. Une validation formelle en COPRO/COPIL n'est pas obligatoire si un accord opérationnel explicite est suffisamment documenté. |
+| **Retenu en principe** | Approche partagée ou retenue, modalités encore ouvertes. |
+| **À confirmer** | Proposition, préférence ou validation insuffisamment établie. Ne remplace pas une décision antérieure. |
+| **Ouvert** | Choix restant à faire. |
+| **Historique / remplacé** | Position conservée pour mémoire. « Remplacé » n'est utilisé que si le remplacement est établi. |
+
+::: {.callout-note title="Lecture des tableaux — les décisions sont mises en valeur"}
+
+Les entrées dont le statut est **Validé** sont des **décisions** : leur libellé est mis en valeur et leur statut est signalé par ✅. Elles se distinguent des cadrages, des options retenues en principe, des propositions à confirmer et des choix ouverts. Les entrées « Historique / remplacé » sont conservées pour mémoire uniquement.
+
+La colonne « Libellé synthétique » donne une forme courte de chaque entrée ;
+
+Les colonnes « Échanges documentaires » indiquent les réunions, courriels ou notes qui fondent ou font évoluer l'entrée ; ce ne sont pas nécessairement des actes de validation. « Validation non retrouvée » ne signifie pas pour autant qu'aucune validation n'a eu lieu.
+
+:::
+
+---
+
+# CAD — Cadrage et périmètre fonctionnel
+
+**Périmètre cœur de métier.** Le périmètre fonctionnel d'HydroScope est borné autour des captages d'alimentation en eau potable (AEP) existants et de leurs bassins versants : l'outil informe et aide à la décision sur ce cœur de métier, tandis que la recherche de nouvelles ressources, l'analyse de zones hors bassin et les usages plus généraux sont traités comme des extensions potentielles, hors périmètre de la Phase A.
+
+**Exclusions fonctionnelles.** Sont explicitement exclus la facturation, l'instruction réglementaire des PPE (bien que des fonctionnalités dédiées intéresseraient la DAVAR), la saisie documentaire, la modélisation hydraulique des réseaux, ainsi que les simulations et captages virtuels (HydroScope n'est pas un outil de calcul hydrogéologique) et le volet gestion de la sécheresse / pénuries AEP ; la sensibilisation narrative grand public est réorientée vers un autre projet de l'OEIL (SOURCE).
+
+**Socle fonctionnel et compléments.** Sur ce périmètre, le socle retenu comprend les indicateurs, leur actualisation, leur historique et l'analyse des changements ; les compléments (notifications, signalements, suivi terrain, IA et analyses avancées) sont à arbitrer et non acquis.
+
+**Exclusions de données.** Les données brutes physico-chimiques et biologiques, la piézométrie (temps réel et historique de plus de 15 ans) et la connexion à la base ATYA de la DAVAR sont écartées à ce stade ; les données limnimétriques sont renvoyées au projet HYDROPACIFIQUE.
+
+**Orientation technologique et rôle d'agrégateur.** L'orientation technologique est explicite vers des technologies libres et open source avec des flux interopérables, sans figer la liste des composants, et le projet adopte un rôle d'agrégateur des sources existantes sans créer de données en doublon de la base DAVAR.
+
+**Opposabilité au CCF.** Ce cadrage est opposable au CCF : tout ce qui n'est pas listé comme socle ou extension documentée doit faire l'objet d'un nouvel arbitrage avant d'être intégré.
+
+### CAD-01 — Cœur de métier : captages AEP existants et bassins versants {#sec-cad-01}
+
+**Libellé synthétique.** Cœur de métier : captages AEP existants et bassins versants ; nouvelles ressources et usages hors bassin reportés en extensions.
+
+**Échanges documentaires.** 24/04 — cadrage fonctionnel ; 26/06 — point fiches indicateurs ; 18/08 — préparation OS1.
+
+**Statut.** Cadrage
+
+**Reste à préciser.** Ne pas confondre accès éventuel à des données territoriales et engagement à fournir un outil de prospection.
+
+### CAD-02 — Hors périmètre annoncé {#sec-cad-02}
+
+**Libellé synthétique.** Hors périmètre annoncé : facturation, instruction réglementaire des PPE, saisie documentaire, modélisation hydraulique des réseaux ; sensibilisation grand public réorientée vers SOURCE.
+
+**Échanges documentaires.** 13/03 — présentation de lancement ; 21/05 — présentation du projet ; 09/06 — réunion de cadrage et données.
+
+**Statut.** Cadrage
+
+**Reste à préciser.** Décrire les liens avec SOURCE sans réintroduire sa fonction narrative dans HydroScope.
+
+### CAD-03 — Socle fonctionnel et compléments {#sec-cad-03}
+
+**Libellé synthétique.** Socle : indicateurs, actualisation, historique, analyse des changements ; compléments (notifications, signalements, suivi terrain, IA, analyses avancées) à arbitrer.
+
+**Échanges documentaires.** 13/03 — avancement/lancement ; 20/07 — point d'avancement interne ; 04/08 — point prestation et fonctionnalités.
+
+**Statut.** Retenu en principe pour le socle ; à confirmer pour les compléments
+
+**Reste à préciser.** Sélection V1, profondeur historique selon les sources, périmètre des mises à jour automatiques. Ne pas assimiler analyse des changements et notifications utilisateurs.
+
+### CAD-04 — Exclusions de données {#sec-cad-04}
+
+**Libellé synthétique.** Exclusions de données : valeurs brutes physico-chimiques/biologiques, piézométrie (temps réel et base ancienne > 15 ans), connexion à la base ATYA (DAVAR) hors périmètre pour l'instant ; données limnimétriques renvoyées au projet HYDROPACIFIQUE.
+
+**Échanges documentaires.** 13/03 — présentation de lancement ; 21/05 — présentation DIMENC/DASS ; 26/06 — bilatérale EauNC.
+
+**Statut.** Cadrage
+
+**Reste à préciser.** Complète les exclusions de données ; distinguer la donnée de qualité exclue des brutes physico-chimiques et de la piézométrie. Conditions de réexamen si un flux automatique devient disponible.
+
+### CAD-05 — Pas de simulations ni de captages virtuels {#sec-cad-05}
+
+**Libellé synthétique.** Pas de simulations ni de captages virtuels ; pas d'outil de calcul hydrogéologique ; gestion de la sécheresse et des pénuries (volet AEP) hors scope.
+
+**Échanges documentaires.** 21/05 — présentation DIMENC/DASS ; 09/06 — cadrage et données ; 18/09 — atelier OS1 (base PostgreSQL et solutions libres réaffirmées).
+
+**Statut.** Cadrage
+
+**Reste à préciser.** Distinction à faire avec les indicateurs de sécheresse et de crues envisagés (IND-18) et avec la modélisation hydraulique des réseaux déjà exclue (CAD-02).
+
+### CAD-06 — Orientation technologique libre et open source {#sec-cad-06}
+
+**Libellé synthétique.** Orientation explicite vers des technologies libres et open source, avec des flux interopérables ; liste des composants non figée.
+
+**Échanges documentaires.** 21/05 — présentation du projet ; 09/06 — cadrage et données ; 18/09 — atelier OS1 (base PostgreSQL et solutions libres réaffirmées).
+
+**Statut.** Retenu en principe
+
+**Reste à préciser.** Acte de validation initial, exigences de réutilisation et d'interopérabilité à transcrire dans le CCF.
+
+### CAD-07 — Rôle d'agrégateur des sources existantes {#sec-cad-07}
+
+**Libellé synthétique.** Rôle d'agrégateur : centraliser et valoriser les sources existantes sur l'eau potable en NC, sans créer de données nouvelles en doublon de la base DAVAR.
+
+**Échanges documentaires.** 26/06 — bilatérale EauNC.
+
+**Statut.** Retenu en principe
+
+**Reste à préciser.** Périmètre exact des données produites par le projet lui-même ; articulation avec les producteurs (DAVAR, DASS, opérateurs).
+
+---
+
+# ACC — Accès, interfaces et diffusion
+
+**Évolution de la conception des interfaces.** La conception des interfaces a évolué depuis le découpage initial en trois interfaces (expert, partenaire, public) présenté au lancement : cette approche est désormais considérée comme historique et a été réorientée vers une application principale accompagnée de services associés.
+
+**Priorisation de l'interface partenaires territoriaux.** L'interface partenaires territoriaux est priorisée comme interface principale, moyennant des ajustements de périmètre entre les profils gestionnaire/expert et partenaires.
+
+**Orientation de juillet : interface commune par profil.** En juillet, la préférence va vers une interface commune donnant accès à des fonctions avancées selon le profil de l'utilisateur, sous réserve de faisabilité ; l'architecture fonctionnelle finale, les profils et les droits restent à confirmer.
+
+**Fiches synthétiques et rapports PDF.** Deux fonctionnalités sont retenues en principe : la génération de fiches synthétiques et de rapports PDF auto-générés par BVAEP, mis à jour à chaque évolution des données et exportables en PDF (prioritaire pour les maires et acteurs locaux peu familiers du SIG).
+
+**Valeur propre de la consultation des indicateurs.** La consultation des indicateurs et informations a une valeur propre indépendamment du module multicritère — seul un sous-ensemble des indicateurs participe au calcul.
+
+**Diffusion graduée des données.** Enfin, la diffusion des données suit une logique graduée : pour les données à diffusion limitée, des indicateurs agrégés et des accès par profil sont envisagés, sans que cela constitue une interdiction générale d'accès aux données brutes ; les données concernées, les niveaux d'agrégation et les droits d'export restent à préciser.
+
+### ACC-01 — Découpage initial trois interfaces {#sec-acc-01}
+
+**Libellé synthétique.** Découpage initial expert, partenaire et public, réorienté vers une application principale et des services associés.
+
+**Échanges documentaires.** 13/03 — lancement (trois interfaces profilées) ; 08/04, selon le registre fourni ; 09/04 — COPRO présentant les trois interfaces ; 14/04 — note interne équipe (réduction à deux interfaces retenue comme orientation de travail).
+
+**Statut.** Historique — réorientation documentée
+
+**Reste à préciser.** Date initiale et remplacement formel à vérifier. Ne pas conserver trois interfaces comme exigence actuelle par défaut.
+
+### ACC-02 — Application principale et services associés {#sec-acc-02}
+
+**Libellé synthétique.** Application principale et services associés ; en juillet, préférence pour une interface commune avec fonctions avancées selon le profil, sous réserve de faisabilité.
+
+**Échanges documentaires.** 09/04 — COPRO 1 (priorisation de l'interface partenaires territoriaux) ; 14/04 — note interne équipe ; 24/04 — cadrage fonctionnel ; 20/07 — point d'avancement interne.
+
+**Statut.** À confirmer
+
+**Reste à préciser.** Architecture fonctionnelle finale, profils, droits et éventuels services distincts.
+
+### ACC-03 — Priorisation interface partenaires territoriaux {#sec-acc-03}
+
+**Libellé synthétique.** Priorisation de l'interface partenaires territoriaux comme interface principale, moyennant des ajustements de périmètre entre interfaces gestionnaire/expert et partenaires.
+
+**Échanges documentaires.** 14/04 — note interne équipe (décision D4) ; 09/04 — COPRO 1 ; 21/05 — présentation DIMENC/DASS.
+
+**Statut.** Retenu en principe
+
+**Reste à préciser.** À rapprocher de ACC-01 / ACC-02 : conséquences sur la répartition des fonctionnalités par profil et sur les droits (ACC-06).
+
+### ACC-04 — Fiches synthétiques et rapports PDF {#sec-acc-04}
+
+**Libellé synthétique.** Fiches synthétiques / rapports PDF auto-générés par BVAEP, mis à jour à chaque évolution des données, accessibles depuis une page d'entrée simple et exportables en PDF — fonctionnalité prioritaire pour les maires et acteurs locaux non familiers du SIG.
+
+**Échanges documentaires.** 14/04 — note interne équipe (décision D4) ; 09/04 — COPRO 1 ; 21/05 — présentation DIMENC/DASS.
+
+**Statut.** Retenu en principe ; priorité à confirmer
+
+**Reste à préciser.** Technologie non arrêtée (QGIS, Quarto…) ; appui envisagé sur un Data Mart standard ; modèle de la fiche incendie QGIS de l'ŒIL ; contenu et destinataires exacts des fiches.
+
+### ACC-05 — Valeur propre de la consultation des indicateurs {#sec-acc-05}
+
+**Libellé synthétique.** La consultation des informations et indicateurs a une valeur propre, indépendante du multicritère. Seul un sous-ensemble des indicateurs participe au calcul.
+
+**Échanges documentaires.** 26/06 — point fiches indicateurs, accord explicite en séance.
+
+**Statut.** Retenu en principe
+
+**Reste à préciser.** Définir, indicateur par indicateur, l'usage informatif et la participation éventuelle au multicritère.
+
+### ACC-06 — Diffusion graduée des données {#sec-acc-06}
+
+**Libellé synthétique.** Pour les données à diffusion limitée, envisager des indicateurs agrégés et des accès par profil. Les exports dépendent des droits. Ce n'est pas une interdiction générale d'accès aux données brutes.
+
+**Échanges documentaires.** 09/06 — cadrage et données ; 26/06 — bilatérale EauNC–ŒIL.
+
+**Statut.** Retenu en principe ; modalités à confirmer
+
+**Reste à préciser.** Données concernées, niveaux d'agrégation, droits de consultation et d'export, éventuelles limites de volume.
+
+---
+
+# IND — Indicateurs, données et unités spatiales
+
+**Articulation des objets spatiaux.** L'articulation des objets spatiaux repose sur le BVAEP comme référence de gestion, avec le captage comme point d'entrée de navigation relié à ses bassins et périmètres de protection ; les unités de distribution sont rattachées aux captages pour caractériser les enjeux AEP, sans que leur cartographie soit nécessairement requise, et les règles d'agrégation et de passage entre échelles (captage, bassin, PPE, maille ; H3 comme piste non arrêtée) restent à définir.
+
+**Règle de sélection des sources de données.** Les sources de données sont sélectionnées selon une règle de pérennité : jeux de données tenus par un acteur identifié, pas d'études ponctuelles, priorité aux données réglementaires et évolutives et aux flux automatisés (API ou livraisons OneShot), avec une mise à jour au moins annuelle pour les données vivantes.
+
+**Certaines sources validées à ce jour.** Sont validés à ce jour : la liste des ouvrages du Service de l'eau de la DAVAR (plutôt que l'extraction Géorep, jugée incomplète et non actualisée), la carte de vulnérabilité intrinsèque des eaux souterraines de la DIMENC (1/50 000) plutôt qu'un recalcul (l'IDPR métropolitain est inapplicable en Nouvelle-Calédonie), et le statut foncier (public / coutumier / privé) comme indicateur de vulnérabilité réglementaire, en remplacement des statuts AODPE/PPE.
+L'ensemble des sources de données sont actuellement en cours d'évaluation.
+
+**Données écartées, non produites ou qualification non prise en charge.** Sont écartés : la qualité de l'eau et le niveau des nappes (faute de données adaptées), la pluviométrie restant informative hors multicritère ; la qualification de Dynamic World en Nouvelle-Calédonie n'est pas prévue, ses limites devant être signalées aux utilisateurs.
+
+**Indicateurs et choix à confirmer ou ouverts.** Plusieurs indicateurs et choix demeurent à confirmer ou ouverts : la profondeur historique et la sélection V1 de la liste d'indicateurs (« plutôt exhaustive qu'engageante », à distinguer de la participation au multicritère), le format du livrable (tableau synthétique et fiches détaillées, objectifs informatifs et multicritères distingués, suppression du champ « priorité »), la PUD (couverture inégale, absente en terres coutumières), les établissements sensibles comme indicateur d'enjeu, les indicateurs sécheresse / crues (Vigicrues) et les chemins de randonnée (exclus comme indicateur de menace au COPRO 2).
+
+**Comparabilités et modalités d'accès aux sources.** Les comparabilités entre territoires aux données inégales et les modalités d'accès aux sources (conventions par province, LOGIC pour les ICPE) restent à préciser.
+
+### IND-01 — BVAEP comme référence de gestion {#sec-ind-01}
+
+**Libellé synthétique.** Le BVAEP est la référence de gestion ; le captage est le point d'entrée de navigation, relié à ses bassins et périmètres de protection.
+
+**Échanges documentaires.** 13/03 — réunion de lancement (présentation : BVAEP acté comme socle), également signalé dans le registre fourni ; 24/04 — cadrage fonctionnel précisant l'entrée par captage.
+
+**Statut.** À confirmer pour la validation initiale du BVAEP ; principe de navigation explicité
+
+**Reste à préciser.** Vérifier la pièce du 13 mars. Distinguer référence de gestion, navigation, unité de calcul et restitution. Ne pas supposer une hiérarchie strictement univoque.
+
+### IND-02 — Qualité de l'eau et niveau des nappes écartés {#sec-ind-02}
+
+**Libellé synthétique.** Qualité de l'eau et niveau des nappes écartés au démarrage faute de données adaptées ; la pluviométrie peut rester informative, sans participer au multicritère.
+
+**Échanges documentaires.** 24/04 — cadrage fonctionnel ; 25/06 — retours écrits sur les indicateurs ; 26/06 — point fiches indicateurs et bilatérale EauNC.
+
+**Statut.** Retenu en principe
+
+**Reste à préciser.** Sources, fréquence et forme d'affichage de la pluviométrie ; conditions de réexamen des données écartées.
+
+### IND-03 — Sources d'occupation du sol {#sec-ind-03}
+
+**Libellé synthétique.** MOSS 2014, Dynamic World et TMF envisagés pour des usages distincts. La qualification de Dynamic World en Nouvelle-Calédonie n'est pas prévue dans Hydroscope ; les limites doivent être signalées.
+
+**Échanges documentaires.** 24/04 — cadrage fonctionnel ; 25/06 — retours écrits ; 18/08 — préparation OS1.
+
+**Statut.** Retenu en principe
+
+**Reste à préciser.** Source par indicateur, classes, agrégation temporelle et comparabilité entre sources et millésimes.
+
+### IND-04 — Unités de distribution rattachées aux captages {#sec-ind-04}
+
+**Libellé synthétique.** Rattacher les informations des unités de distribution aux captages pour caractériser les enjeux AEP. Leur cartographie n'est pas nécessairement requise.
+
+**Échanges documentaires.** 24/04 — cadrage fonctionnel ; 09/06 — cadrage et données ; 26/06 — bilatérale EauNC.
+
+**Statut.** À confirmer
+
+**Reste à préciser.** Accès et autorisations, liens captage–distribution, complétude et règles anti-double comptage des populations et infrastructures.
+
+### IND-05 — Liste des ouvrages du Service de l'eau de la DAVAR et croisement BD-LISA {#sec-ind-05}
+
+**Libellé synthétique.** Pour le croisement des forages avec BD-LISA, utiliser la liste du Service de l'eau de la DAVAR plutôt que l'extraction Géorep jugée incomplète et non actualisée.
+
+**Échanges documentaires.** 10/06 — courriel de Marjolaine David, « Retours dernière réunion ».
+
+**Statut.** ✅ Validé
+
+**Reste à préciser.** Réception et version de la liste. Cette incertitude ne remet pas le choix de source en attente.
+
+### IND-06 — Liste des indicateur « plutôt exhaustive qu'engageante » {#sec-ind-06}
+
+**Libellé synthétique.** La liste est « plutôt exhaustive qu'engageante ». Distinguer inventaire des possibles, sélection V1 et participation au multicritère.
+
+**Échanges documentaires.** 26/06 — point fiches indicateurs ; 16/07 — courriel de Stéphane Balayre sur le livrable.
+
+**Statut.** Retenu en principe
+
+**Reste à préciser.** Liste des indicateurs effectivement retenus en V1.
+
+### IND-07 — Format du livrable indicateurs {#sec-ind-07}
+
+**Libellé synthétique.** Tableau synthétique et fiches détaillées sont complémentaires. Les objectifs informatifs et multicritères sont distingués. La suppression du champ « priorité » est annoncée dans la version révisée.
+
+**Échanges documentaires.** 26/06 — point fiches indicateurs ; 20/07 — point d'avancement et envoi de la version révisée.
+
+**Statut.** Terminé
+
+
+### IND-08 — Règle de sélection des sources de données {#sec-ind-08}
+
+**Libellé synthétique.** Règle de sélection des sources : jeux de données pérennes maintenus par un acteur identifié, pas d'études ponctuelles ; priorité aux données réglementaires et évolutives (ICPE, capteurs de forages) et aux flux automatisés (API ou livraisons OneShot) indispensables à la mise à jour continue et à la détection de changements ; un indicateur ne doit pas reposer uniquement sur des couches statiques. Fréquence de mise à jour au moins annuelle évoquée.
+
+**Échanges documentaires.** 21/05 — présentation DIMENC/DASS ; 22/06 — bilatérale Province Sud ; 02/07 — bilatérale CDE.
+
+**Statut.** Retenu en principe
+
+**Reste à préciser.** Modalités d'intégration (API vs OneShot, acquisitions étalées sur 5 à 10 ans), historisation des mises à jour, ETL d'homogénéisation entre sources.
+
+### IND-09 — Base LOGIC ou GEOREP pour les ICPE {#sec-ind-09}
+
+**Libellé synthétique.** Source retenue pour les ICPE : la base LOGIC de la Province Sud (centralise les provinces SUD et Iles et DIMENC), complétée par convention avec chaque province. La base DIMENC est moins à jour et ne couvre que les ICPE industrielles et minières ; les ICPE agricoles et stations d'épuration relèvent des provinces. Les indicateurs issues seront des comptages par classement ICPE et éventuellement évaluation par distance (rayon d'impact) ; pour information les études d'impact ne sont pas digitalisées.
+
+**Échanges documentaires.** 02/06 — bilatérale DIMENC.
+
+**Statut.** Retenu en principe
+
+**Reste à préciser.** Modalités d'accès (conventions par province), champs à exporter, automatisation des requêtes (API/OneShot).
+
+### IND-10 — Carte de vulnérabilité intrinsèque des eaux souterraines {#sec-ind-10}
+
+**Libellé synthétique.** Carte de vulnérabilité intrinsèque des eaux souterraines de la DIMENC (1/50 000, note 0 à 4) retenue plutôt qu'un recalcul ; strictement intrinsèque, sans redondance mathématique avec les pressions. L'IDPR métropolitain est inapplicable en NC. Limites BD-LISA documentées : couches superposées sans épaisseur ni sens d'écoulement, donc pas d'estimation fiable de l'influence d'un aquifère sur un captage.
+
+**Échanges documentaires.** 02/06 — bilatérale DIMENC.
+
+**Statut.** ✅ Validé
+
+**Reste à préciser.** Déclinaison « eaux superficielles » en production à la DAVAR (faisabilité d'une couche équivalente à étudier) ; croisement forage × BD-LISA pour identifier des ressources de substitution (cf. IND-05 pour le choix de la liste DAVAR plutôt que l'extraction Géorep).
+
+### IND-11 — Comparabilité entre territoires aux données inégales {#sec-ind-11}
+
+**Libellé synthétique.** Définir les conditions de comparaison lorsque les données sont plus riches dans certaines provinces.
+
+**Échanges documentaires.** 22/06 — bilatérale Province Sud–ŒIL ; 18/08 — préparation OS1 évoquant les couvertures inégales.
+
+**Statut.** Ouvert
+
+**Reste à préciser.** Homogénéité minimale, utilisation de données locales complémentaires et restitution des lacunes.
+
+### IND-12 — Indicateur PUD {#sec-ind-12}
+
+**Libellé synthétique.** Indicateur PUD (réglementaire) jugé pertinent pour situer un captage et évaluer les risques d'aménagement, mais couverture inégale (absent en terres coutumières) posant un défi de cohérence spatiale ; une fiche indicateur est à rédiger.
+
+**Échanges documentaires.** 22/06 — bilatérale Province Sud ; 26/06 — COPRO 2 (point fiches indicateurs).
+
+**Statut.** À confirmer
+
+**Reste à préciser.** Traitement des zones sans PUD, usage dans l'outil et participation éventuelle au multicritère ; lien avec IND-11 (comparabilité entre territoires).
+
+### IND-13 — Statut foncier comme indicateur de vulnérabilité réglementaire {#sec-ind-13}
+
+**Libellé synthétique.** Statut foncier (public / coutumier / privé) retenu comme indicateur de vulnérabilité réglementaire des ouvrages, en remplacement des statuts AODPE/PPE jugés sans apport.
+
+**Échanges documentaires.** 24/06 — bilatérale SIVOM VKP ; 26/06 — COPRO 2.
+
+**Statut.** ✅ Validé
+
+**Reste à préciser.** Source de la donnée foncière et fiche indicateur ; cohérence avec la liste V1 (IND-06).
+
+### IND-14 — Capacités de prélèvement {#sec-ind-14}
+
+**Libellé synthétique.** Capacités à trois niveaux distingués : production technique, prélèvement réglementaire, prélèvement théorique (modèle basé sur pluviométrie et géologie, valeur théorique mise à jour par la DAVAR par captage). Règle par défaut du volume prélevable : 50 % du débit caractéristique, avec les mêmes hypothèses pour comparer les captages entre eux. Pas d'indicateur « capacité réelle de prélèvement » séparé (déjà couvert par la capacité de production).
+
+**Échanges documentaires.** 24/06 — bilatérale SIVOM VKP ; 26/06 — COPRO 2 et note Emma.
+
+**Statut.** Retenu en principe
+
+**Reste à préciser.** Définition du débit minimum biologique / DCE à affiner ; les valeurs sont approximatives et à affiner localement par captage.
+
+### IND-15 — Établissements sensibles {#sec-ind-15}
+
+**Libellé synthétique.** Établissements sensibles (écoles, hôpitaux, Médipôle, centre de dialyse, EHPAD, cantines, dispensaires — base PSSE/clientèle) envisagés comme indicateur d'enjeu rattaché au captage.
+
+**Échanges documentaires.** 02/07 — bilatérale CDE.
+
+**Statut.** À confirmer
+
+**Reste à préciser.** Rattachement aux captages faute de géolocalisation fiable ; sensibilité des données ; source PSSE/base clientèle à confirmer.
+
+### IND-16 — Détail de liste d'indicateurs {#sec-ind-16}
+
+**Libellé synthétique.** Détail de liste d'indicateurs : linéaires d'adduction et de distribution séparés en deux indicateurs ; indicateurs « traitement » et « fréquence de réinjection du réactif » retenus ; interconnexion à dériver en sous-indicateurs (peut être secouru / peut secourir quelle zone) ; statut du captage (actif permanent / secours) retenu comme indicateur.
+
+**Échanges documentaires.** 02/07 — bilatérale CDE.
+
+**Statut.** Retenu en principe
+
+**Reste à préciser.** Intégration dans la liste V1 (cf. IND-06) ; vérification du statut dans la donnée DAVAR ; lisibilité de l'indicateur interconnexion.
+
+### IND-17 — Chemins de randonnée {#sec-ind-17}
+
+**Libellé synthétique.** Chemins de randonnée (OpenStreetMap) proposés comme indicateur d'exposition du captage (EauNC), puis exclus comme indicateur de menace au COPRO 2 (accessibilité du captage jugée trop complexe à intégrer ; la fiche d'accès aux captages reste demandée pour la maintenance).
+
+**Échanges documentaires.** 26/06 — bilatérale EauNC ; 26/06 — COPRO 2.
+
+**Statut.** Ouvert
+
+**Reste à préciser.** Statut en V1 à arrêter pour l'indicateur d'exposition lié aux cheminements.
+
+### IND-18 — Indicateurs de sécheresse et de crues {#sec-ind-18}
+
+**Libellé synthétique.** Indicateurs de sécheresse et de crues envisagés pour certains bassins versants ; Vigicrues comme source complémentaire intégrable à l'interface.
+
+**Échanges documentaires.** 18/09 — note après atelier OS1 (groupe de travail OS1).
+
+**Statut.** À confirmer
+
+**Reste à préciser.** Périmètre à distinguer de la gestion des pénuries (hors scope AEP, cf. CAD-05) ; bassins concernés et source Vigicrues à préciser.
+
+### IND-19 — Articulation captage, bassin, PPE et maille {#sec-ind-19}
+
+**Libellé synthétique.** Articuler captage, bassin, PPE et maille ; définir les règles d'agrégation et de passage entre échelles. H3 reste une piste, pas un choix définitivement arrêté.
+
+**Échanges documentaires.** 24/04 — cadrage fonctionnel ; 22/06 — bilatérale Province Sud ; 17/09 — note vocale après échange téléphonique avec Marjolaine ; 18/09 — atelier OS1 (petits BV emboîtés à partir du RHM, structurant pour l'application).
+
+**Statut.** Ouvert
+
+**Reste à préciser.** Maillage, relations entre objets, propagation des valeurs et traitement des recouvrements. La note du 17 septembre envisage des groupes de travail, sans les acter.
+
+---
+
+# AMC — Analyse décisionnelle (multicritère et pondération)
+
+**Approche multicritère et présence en V1.** Une approche multicritère avec pondérations figure dans la conception du projet, mais cela ne valide ni une méthode détaillée ni sa présence ferme en V1 : l'inclusion du module en première version reste à arbitrer et un report est envisagé.
+
+**Définition du risque et refus du classement déterministe.** La définition du risque est actée (risque = enjeux × vulnérabilité, avec vulnérabilité intrinsèque — contexte environnemental/hydrogéologique — et vulnérabilité extrinsèque — ICPE, routes, prélèvements, incendies…), avec un refus explicite d'un classement déterministe imposé par l'outil et de seuils arbitraires fixés par l'outil : chaque utilisateur projette sa propre vision de la priorité.
+
+**Garanties méthodologiques à définir.** Plusieurs garanties méthodologiques restent à définir (normalisation, données manquantes, dépendances et doubles comptages, combinaisons incohérentes, sensibilité), et le nombre et le contenu des familles d'indicateurs ne sont pas stabilisés (5 familles au 09/04, 3 validées le 22/06, 4 ajustables par l'utilisateur en juillet, 2 familles ENJEUX/MENACES évoquées le 26/06).
+
+**Enjeux environnementaux.** Les enjeux environnementaux (UNESCO, KBA, espèces menacées, occupation du sol) sont maintenus avec une pondération moindre.
+
+**Forme du résultat : explorateur de priorisation.** La forme du résultat fait l'objet d'une proposition : un « explorateur de priorisation » produisant un classement plutôt qu'une note synthétique, le déclassement par le pire indicateur et le requêtage avancé ayant été étudiés sans sélection ni rejet définitif.
+
+**Niveaux de pondération par profil et positions coexistantes.** Les niveaux de pondération diffèrent selon les profils (expert : indicateur par indicateur ; partenaire : entre les familles seulement), et deux positions coexistent sur la main des utilisateurs sur les poids (poids internes fixes + quatre familles ajustables en juillet ; tous les poids modifiables avec jeux de référence documentés en août), sans que l'arbitrage entre ces positions ne soit acté.
+
+**Examen conjoint avant décision d'inclusion.** Ces questions doivent être examinées conjointement avec les données, les unités spatiales et les garanties méthodologiques pour définir la mise en œuvre du multicritère dans la V1 après le MVP.
+
+### AMC-01 — Approche multicritère dans la conception du projet {#sec-amc-01}
+
+**Libellé synthétique.** Une approche multicritère avec pondérations figure dans la conception du projet. Cela ne valide ni une méthode détaillée ni sa présence ferme en V1.
+
+**Échanges documentaires.** 06/04, selon le registre fourni ; 09/04 — COPRO ; 24/04 — cadrage fonctionnel ; 09/06 — présentation du projet.
+
+**Statut.** Retenu en principe
+
+**Reste à préciser.** Portée de l'accord initial et méthode finalement retenue, notamment après les réserves de juillet–août.
+
+### AMC-02 — Niveaux de pondération différenciés par profil {#sec-amc-02}
+
+**Libellé synthétique.** Niveaux de pondération différenciés par profil : expert = pondération indicateur par indicateur ; partenaire = pondération entre les familles seulement.
+
+**Échanges documentaires.** 09/04 — COPRO 1 (transcription).
+
+**Statut.** À confirmer
+
+**Reste à préciser.** À rapprocher de « fonction réservée aux utilisateurs experts » (AMC-10, 14/08) et de la définition des profils et droits (ACC-02, ACC-06).
+
+### AMC-03 — Définition du risque actée {#sec-amc-03}
+
+**Libellé synthétique.** Définition actée : risque = croisement enjeux × vulnérabilité, avec vulnérabilité intrinsèque (contexte environnemental/hydrogéologique, ex. carte IDPR) et vulnérabilité extrinsèque (ICPE, routes, prélèvements, incendies…). Refus d'un classement déterministe imposé par l'outil et des seuils arbitraires fixés par l'outil : chaque utilisateur projette sa propre vision de la priorité.
+
+**Échanges documentaires.** 09/04 — COPRO 1 (CR et transcription) ; 24/06 — bilatérale SIVOM VKP.
+
+**Statut.** ✅ Validé
+
+**Reste à préciser.** Cohérence avec la terminologie des familles d'indicateurs (AMC-05) et les garanties méthodologiques (AMC-04) ; le mécanisme de « seuil critique » soulevé le 09/04 reste à clarifier.
+
+### AMC-04 — Garanties méthodologiques à définir {#sec-amc-04}
+
+**Libellé synthétique.** Garanties à définir : normalisation, données manquantes, dépendances, doubles comptages, combinaisons incohérentes et sensibilité.
+
+**Échanges documentaires.** 22/06 — bilatérale Province Sud ; 20/07 — point interne ; 21–24/07 — échanges sur les alternatives ; 14/08 — proposition méthodologique écrite.
+
+**Statut.** Ouvert
+
+**Reste à préciser.** Règles applicables, avertissements.
+
+### AMC-05 — Familles d'indicateurs non stabilisées {#sec-amc-05}
+
+**Libellé synthétique.** Regroupement des indicateurs en familles non stabilisé : 5 familles (enjeux, pressions quantitatives, anthropiques, environnementales, + vulnérabilité intrinsèque en 5e) au 09/04 ; 3 familles (enjeux, pressions, vulnérabilité) validées le 22/06 ; 4 familles ajustables par l'utilisateur en juillet (AMC-08) ; 2 familles ENJEUX/MENACES évoquées le 26/06 (contre 3 ou 4 auparavant).
+
+**Échanges documentaires.** 09/04 — COPRO 1 ; 22/06 — bilatérale Province Sud ; 26/06 — COPRO 2 ; juillet 2026, cf. AMC-08.
+
+**Statut.** Ouvert
+
+**Reste à préciser.** Nombre et contenu des familles à arrêter avant le CCF, avec l'atelier OS1.
+
+### AMC-06 — Enjeux environnementaux maintenus avec pondération moindre {#sec-amc-06}
+
+**Libellé synthétique.** Enjeux environnementaux (UNESCO, KBA, espèces menacées, occupation du sol) maintenus dans l'AMC avec une pondération moindre (intérêt pour les financeurs de programmes de reforestation et l'identification de captages « naturalisés »), contre les propositions de les sortir en famille « contexte » sans pondération (22/06, 24/06).
+
+**Échanges documentaires.** 26/06 — COPRO 2 ; 22/06 — bilatérale Province Sud ; 24/06 — bilatérale SIVOM VKP.
+
+**Statut.** Ouvert
+
+**Reste à préciser.** Pondération effective, limites méthodologiques et précision (AMC-04) ; la base de données associée est petite et destinée à servir pour la suite du projet.
+
+### AMC-07 — Présence du module multicritère dans la V1 {#sec-amc-07}
+
+**Décision de périmètre.** Le module multicritère est prévu dans la V1, après la mise en place du MVP. Les échanges de juillet et août documentent les hésitations antérieures sur le calendrier ; ils ne remettent pas en cause la position retenue ici.
+
+**Échanges documentaires.** 20/07 — point d'avancement ; 04/08 — point prestation et fonctionnalités.
+
+**Statut.** Décision de périmètre retenue ; modalités fonctionnelles à préciser.
+
+**Reste à préciser.** Périmètre du module après le MVP, méthode, indicateurs contributifs, règles de pondération et conditions de restitution.
+
+### AMC-08 — Poids internes fixes vs tous les poids modifiables {#sec-amc-08}
+
+**Libellé synthétique.** Juillet : poids internes fixés dans le projet, quatre familles ajustables par l'utilisateur. Août : proposition de rendre tous les poids modifiables, avec jeux de référence documentés.
+
+**Échanges documentaires.** 16/07 — courriel de Stéphane Balayre ; 20/07 — discussion interne ; 14/08 — proposition écrite de Marjolaine David.
+
+**Statut.** À confirmer
+
+**Reste à préciser.** Arbitrage entre ces positions. La proposition d'août ne remplace pas formellement celle de juillet sans validation.
+
+### AMC-09 — Explorateur de priorisation {#sec-amc-09}
+
+**Libellé synthétique.** Proposition d'un « explorateur de priorisation », produisant un classement plutôt qu'une note synthétique. Le déclassement par le pire indicateur et le requêtage avancé ont été étudiés, sans sélection ou rejet définitif retrouvé.
+
+**Échanges documentaires.** 21–24/07 — échanges internes sur les alternatives ; 14/08 — proposition écrite de Marjolaine David à la DAVAR.
+
+**Statut.** À confirmer
+
+**Reste à préciser.** Forme du résultat, sens du classement et limites d'interprétation. Fonction réservée aux utilisateurs experts ; documentation des jeux de référence — méthode, participants, validation — et affichage de la méthode et des pondérations dans les résultats.
+
+---
+
+# CCF — Points à clore et cohérence
+
+**Objet de cette partie.** Cette partie recense les points à clore pour finaliser le Cahier des Charges Fonctionnel ; aucune entrée n'est à elle seule une décision acquise.
+
+**Liste des points à clore.** Il s'agit de : valider le périmètre fonctionnel (socle, compléments, exclusions, perspectives V2) ; arrêter les indicateurs de la V1 et leurs sources en distinguant consultation et participation au multicritère ; fixer les objets et règles spatiales (référence de gestion, navigation, calcul, restitution, agrégation, comparabilité) ; définir la mise en œuvre du multicritère, prévu dans la V1 après le MVP, en examinant conjointement données, unités spatiales et garanties méthodologiques ; confirmer l'interface et les droits de consultation, d'analyse et d'export ; retrouver les pièces de validation initiales (notamment IND-01 et AMC-01) et formaliser la portée de CAD-06 ; intégrer les seules conclusions fonctionnelles validées de l'atelier de septembre (le courriel de restitution du 18 septembre demande encore si la synthèse des questionnaires doit réorienter le CCF, il ne documente pas une réorientation validée) ; et arbitrer conjointement avec la définition de la mise en œuvre du multicritère (point CCF-04) les compléments non stabilisés issus des bilatérales et du COPRO 2 (familles d'indicateurs, enjeux environnementaux, chemins de randonnée, niveaux de pondération par profil, PUD et statut foncier, capacités de prélèvement).
+
+### CCF-01 — Valider le périmètre fonctionnel {#sec-ccf-01}
+
+**Point à clore.** Valider le périmètre fonctionnel : socle, compléments, exclusions et perspectives V2.
+
+**Statut.** Point à clore — non une décision acquise
+
+### CCF-02 — Arrêter les indicateurs de la V1 {#sec-ccf-02}
+
+**Point à clore.** Arrêter les indicateurs de la V1 et leurs sources, en distinguant consultation et participation au multicritère.
+
+**Statut.** Point à clore — non une décision acquise
+
+### CCF-03 — Fixer les objets et règles spatiales {#sec-ccf-03}
+
+**Point à clore.** Fixer les objets et règles spatiales : référence de gestion, navigation, calcul, restitution, agrégation et comparabilité.
+
+**Statut.** Point à clore — non une décision acquise
+
+### CCF-04 — Définir la mise en œuvre du multicritère après le MVP {#sec-ccf-04}
+
+**Point à clore.** L’inclusion du multicritère dans la V1 après le MVP est retenue. Le point à clore porte sur sa mise en œuvre : données contributives, unités spatiales, méthode, pondérations et garanties méthodologiques. Ces dimensions doivent être examinées conjointement.
+
+**Statut.** Point à clore — non une décision acquise
+
+### CCF-05 — Confirmer l'interface et les droits {#sec-ccf-05}
+
+**Point à clore.** Confirmer l'interface et les droits de consultation, d'analyse et d'export.
+
+**Statut.** Point à clore — non une décision acquise
+
+### CCF-06 — Retrouver les pièces de validation initiales {#sec-ccf-06}
+
+**Point à clore.** Retrouver les pièces de validation initiales, notamment pour IND-01 et AMC-01 ; formaliser la portée de CAD-06.
+
+**Statut.** Point à clore — non une décision acquise
+
+### CCF-07 — Intégrer les conclusions de l'atelier de septembre {#sec-ccf-07}
+
+**Point à clore.** Intégrer les seules conclusions fonctionnelles validées de l'atelier de septembre. Le courriel de restitution du 18 septembre demande encore si la synthèse des questionnaires doit réorienter le CCF ; il ne documente pas une réorientation validée.
+
+**Statut.** Point à clore — non une décision acquise
+
+### CCF-08 — Arbitrer les compléments non stabilisés {#sec-ccf-08}
+
+**Point à clore.** Arbitrer conjointement avec la définition de la mise en œuvre du multicritère (point CCF-04) les compléments issus des bilatérales et du COPRO 2 non stabilisés : familles d'indicateurs (AMC-05), enjeux environnementaux (AMC-06), chemins de randonnée (IND-17), niveaux de pondération par profil (AMC-02), PUD et statut foncier (IND-12, IND-13), capacités de prélèvement (IND-14).
+
+**Statut.** Point à clore — non une décision acquise

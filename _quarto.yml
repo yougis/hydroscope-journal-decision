@@ -9,7 +9,7 @@ author:
     affiliation: 
       name: Yapuka SARL
       address: "BP 38, 98836 Dumbéa Mairie, Nouvelle-Calédonie"
-      Ridet : 1 568 070.001
+      Ridet: "1 568 070.001"
 date: today
 date-format: long
 number-sections: true

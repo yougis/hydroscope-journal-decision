@@ -1,0 +1,220 @@
+---
+title: "HydroScope — Bilan fonctionnel de la Phase A"
+subtitle: "Synthèse opérationnelle et points de cohérence avec le CCF"
+date: 2026-12-29
+lang: fr
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    number-sections: true
+    code-fold: false
+---
+
+> **Objet du document** — Donner au chef de projet une lecture courte des orientations fonctionnelles issues de la Phase A, des points encore à stabiliser et de leurs conséquences pour le Cahier des charges fonctionnel (CCF).
+>
+> **Périmètre documentaire** — Les échanges recensés portent principalement sur mars à septembre 2026. La date de cette synthèse ne signifie pas que chaque position a été revalidée à cette date. Une position opérationnellement acquise peut être retenue même sans validation formelle en COPRO, dès lors que l'échange établit clairement l'accord et sa portée.
+
+## 1. Bilan exécutif
+
+La Phase A a permis de définir le cœur fonctionnel d'HydroScope et plusieurs limites importantes. Le projet vise à agréger et valoriser des données existantes pour éclairer la gestion des captages d'alimentation en eau potable (AEP) et de leurs bassins versants. Il ne vise ni à se substituer aux producteurs de données, ni à devenir un outil de modélisation hydrogéologique ou de gestion opérationnelle des pénuries.
+
+Le socle fonctionnel repose sur la consultation d'indicateurs, leur actualisation, leur historique et l'analyse des changements. La consultation des indicateurs conserve une utilité propre, indépendamment du multicritère. Les modalités de diffusion, les profils d'accès, les règles d'agrégation spatiale et la sélection définitive des indicateurs doivent encore être rendus cohérents dans le CCF.
+
+Le **multicritère fait partie de la V1, après la mise en place du MVP**. Le MVP constitue donc une première livraison du socle ; la V1 complète ajoute ensuite le module multicritère. Le principe de définition du risque est acquis, mais les choix méthodologiques et les règles de mise en œuvre restent à détailler dans le CCF.
+
+### Les orientations structurantes
+
+- **Périmètre métier :** captages AEP existants et bassins versants associés.
+- **Socle :** indicateurs, consultation, actualisation, historique et analyse des changements.
+- **Approche des données :** agrégation de sources existantes, avec des producteurs et des modalités de mise à jour identifiables.
+- **Interfaces :** préférence pour une application principale avec des fonctions et droits adaptés aux profils ; architecture et habilitations finales à préciser.
+- **Multicritère :** prévu dans la V1, après le MVP ; les modalités de calcul, de pondération et de restitution restent à définir.
+- **Exclusions :** pas de simulation hydrogéologique, de captages virtuels, de modélisation hydraulique des réseaux ni d'instruction réglementaire des PPE.
+
+## 2. Périmètre fonctionnel
+
+### 2.1. Cœur de métier et socle
+
+HydroScope est centré sur les captages AEP existants et leurs bassins versants. Les captages constituent un point d'entrée de consultation ; le bassin versant est la référence de gestion envisagée. Les liens avec les périmètres de protection des eaux (PPE), les unités de distribution et d'autres mailles doivent être précisés selon les usages : navigation, calcul, agrégation et restitution.
+
+Le socle fonctionnel identifié comprend :
+
+- la consultation d'indicateurs et des informations associées ;
+- l'actualisation des indicateurs selon les sources disponibles ;
+- la conservation d'un historique ;
+- l'analyse des évolutions et des changements.
+
+L'analyse des changements ne vaut pas, à elle seule, engagement à mettre en place des notifications. Les notifications, signalements, suivi de terrain, intelligence artificielle et analyses avancées restent des compléments, non acquis à ce stade.
+
+### 2.2. Exclusions et limites
+
+Les éléments suivants sont hors périmètre du socle tel qu'il ressort de la Phase A :
+
+- facturation et instruction réglementaire des PPE ;
+- saisie ou gestion documentaire générale ;
+- modélisation hydraulique des réseaux ;
+- simulations hydrogéologiques et création de captages virtuels ;
+- gestion opérationnelle de la sécheresse ou des pénuries d'eau potable ;
+- volet narratif de sensibilisation du grand public, orienté vers le dispositif SOURCE.
+
+Les données brutes physico-chimiques et biologiques, la piézométrie en temps réel et les historiques de plus de 15 ans, ainsi que la connexion à la base Thuly de la DAVAR, sont écartées à ce stade. Les données limnimétriques sont renvoyées au projet HYDROPACIFIQUE. Ces exclusions sont des choix de périmètre actuels, et non une affirmation sur l'absence d'intérêt de ces données à plus long terme.
+
+### 2.3. Principes techniques
+
+L'orientation exprimée privilégie les technologies libres et open source, ainsi que des flux interopérables, sans figer à ce stade la liste des composants. HydroScope est conçu comme un agrégateur de sources existantes, sans créer de doublons des données relevant des producteurs, notamment la DAVAR.
+
+Le CCF devra traduire ces orientations en exigences suffisamment concrètes de réutilisation, d'interopérabilité, de traçabilité et de mise à jour, sans préjuger de composants techniques qui n'ont pas été arbitrés.
+
+## 3. Données et indicateurs
+
+### 3.1. Principes de sélection des sources
+
+La sélection des sources doit privilégier des données dont le producteur est identifié et dont les conditions de mise à jour sont réalistes. Les critères évoqués sont notamment :
+
+- une source pérenne et un propriétaire de données clairement identifié ;
+- une donnée réglementaire ou susceptible d'évoluer dans le temps ;
+- une mise à jour automatisable par API ou réalisable par une livraison organisée ;
+- une couverture et une qualité suffisantes pour l'usage visé ;
+- une traçabilité des dates, des transformations et des limites d'interprétation.
+
+Les études ponctuelles ne doivent pas être assimilées automatiquement à des sources pérennes. Une liste d'indicateurs recensée en Phase A est un inventaire de travail : elle ne vaut pas, à elle seule, engagement d'intégration de chaque indicateur dans le MVP, dans la V1 ou dans le calcul multicritère.
+
+### 3.2. Éléments déjà identifiés
+
+Parmi les sources ou orientations explicitement identifiées dans le journal :
+
+- liste du Service de l'eau de la DAVAR pour les données BD-LISA ;
+- base LOGIC pour les ICPE ;
+- carte de vulnérabilité intrinsèque des eaux souterraines de la DIMENC au 1:50 000 ;
+- occupation du sol, à choisir et à documenter selon les usages ;
+- statut foncier (public, coutumier, privé) envisagé comme indicateur de vulnérabilité réglementaire.
+
+La qualité de l'eau et les niveaux des nappes ne sont pas retenus dans le démarrage faute de données adaptées au périmètre identifié. Les données de pluie sont envisagées à titre informatif, et non comme critère du multicritère à ce stade. La qualification de Dynamic World en Nouvelle-Calédonie n'est pas prévue dans le périmètre actuel.
+
+Ces éléments ne constituent pas une liste exhaustive des indicateurs de V1. Le CCF doit distinguer clairement les indicateurs consultables, ceux effectivement disponibles dans le MVP, ceux ajoutés ensuite et ceux qui alimentent le multicritère.
+
+### 3.3. Points à stabiliser
+
+Les arbitrages encore nécessaires portent notamment sur :
+
+- la liste des indicateurs retenus pour le MVP puis pour le complément V1 ;
+- les sources effectivement mobilisables, leur couverture, leur fréquence de mise à jour et leurs limites ;
+- la distinction entre consultation d'un indicateur et participation au multicritère ;
+- la comparabilité entre territoires lorsque les données sont inégalement disponibles ;
+- la place des compléments évoqués dans les échanges : PUD, statut foncier, capacités de prélèvement, établissements sensibles, chemins de randonnée, enjeux environnementaux, sécheresse et crues.
+
+L'inscription d'un élément dans cette liste ne signifie pas qu'il est accepté : elle signale qu'il doit être arbitré ou explicitement écarté dans le CCF.
+
+## 4. Objets spatiaux et règles d'agrégation
+
+Le bassin versant associé au captage est la référence de gestion envisagée, tandis que le captage constitue une entrée de navigation. Les unités de distribution peuvent être rattachées aux captages pour les questions AEP, sans que cela implique nécessairement une représentation cartographique dédiée.
+
+L'articulation entre captage, bassin versant, PPE, unité de distribution et éventuelle maille d'analyse n'est pas encore entièrement spécifiée. Le CCF doit préciser, pour chaque indicateur et chaque fonctionnalité :
+
+- l'objet auquel la donnée se rapporte ;
+- l'unité de calcul et l'unité de restitution ;
+- les règles d'agrégation ou de changement d'échelle ;
+- les limites de comparaison entre objets ou territoires ;
+- les cas où une donnée est consultable sans participer au calcul multicritère.
+
+L'utilisation d'une maille H3 ou d'un autre système de maillage reste une possibilité à examiner, pas un choix technique arrêté. Les choix spatiaux doivent être traités conjointement avec la sélection des données et les règles du multicritère.
+
+## 5. Multicritère : place dans la V1 et arbitrages de méthode
+
+### 5.1. Position fonctionnelle
+
+Le multicritère **est prévu dans la V1 après la mise en place du MVP**. Il ne faut donc plus présenter son inclusion dans la V1 comme une question ouverte. L'arbitrage porte sur la manière de le concevoir et de le réaliser, ainsi que sur les conditions de cohérence avec les données, les unités spatiales et les profils utilisateurs.
+
+Le module multicritère ne remplace pas la consultation des indicateurs : cette consultation garde une valeur fonctionnelle indépendante, et seuls certains indicateurs ont vocation à contribuer au calcul.
+
+### 5.2. Principe de définition du risque
+
+Le principe consigné dans le journal est :
+
+**Risque = enjeux × vulnérabilité.**
+
+La vulnérabilité est distinguée entre composantes intrinsèque et extrinsèque. L'outil ne doit pas imposer un classement déterministe présenté comme universel, ni des seuils arbitraires qui se substitueraient au jugement des utilisateurs. Il doit aider à expliciter et comparer des priorités, dans les limites des données disponibles.
+
+### 5.3. Méthode à détailler dans le CCF
+
+Les points suivants restent à cadrer ensemble :
+
+- normalisation des indicateurs et traitement des valeurs manquantes ;
+- dépendances entre indicateurs et prévention des doubles comptes ;
+- combinaisons incohérentes ou non interprétables ;
+- analyse de sensibilité et explicitation des limites ;
+- familles d'indicateurs et place des enjeux environnementaux ;
+- niveaux de pondération selon les profils ;
+- distinction entre poids modifiables par l'utilisateur et pondérations internes fixes ;
+- éventuelle fonction d'exploration ou de priorisation.
+
+Les échanges ont fait apparaître plusieurs options de pondération selon les profils. Elles ne doivent pas être fusionnées artificiellement en une règle unique tant qu'un arbitrage n'a pas été établi. Le CCF doit présenter les options retenues ou à arbitrer, leurs implications et les questions qui restent ouvertes.
+
+## 6. Interfaces, profils et diffusion
+
+La conception a évolué depuis une proposition initiale de trois interfaces distinctes (expert, partenaire, public) vers une orientation privilégiant une application principale et des services associés. La préférence exprimée en juillet est une interface commune donnant accès à des fonctions avancées selon le profil, sous réserve de faisabilité. L'interface destinée aux partenaires territoriaux est priorisée.
+
+La conception finale des profils, des droits et des interfaces n'est pas encore arrêtée. Le CCF doit clarifier :
+
+- les profils utilisateurs et leurs besoins ;
+- les droits de consultation, d'analyse et d'export ;
+- les données à diffusion limitée et leurs éventuelles règles d'agrégation ;
+- les fonctions accessibles à chaque profil ;
+- les conditions de publication et de partage.
+
+Les fiches synthétiques par BVAEP et la génération automatique de rapports PDF ont été retenues en principe, notamment pour faciliter la restitution auprès des maires et acteurs locaux peu familiers du SIG. Leur contenu, leur fréquence de mise à jour et leurs règles d'export restent à spécifier.
+
+## 7. Points de cohérence à traiter dans le CCF
+
+Cette section ne remplace pas les propositions fonctionnelles détaillées de l'AMOA. Elle identifie les points de cohérence entre les orientations du journal et le CCF, afin d'éviter les contradictions ou les décisions implicites.
+
+| Sujet | Position à refléter | Travail attendu dans le CCF |
+|---|---|---|
+| Périmètre | Captages AEP existants et bassins versants ; exclusions explicites | Distinguer socle, compléments, exclusions et perspectives ultérieures |
+| Livraison | MVP puis complément V1 incluant le multicritère | Rendre la séquence de livraison explicite et cohérente dans tout le document |
+| Indicateurs | Inventaire de Phase A non équivalent à une liste engagée | Identifier les indicateurs du MVP, de la V1 et du multicritère, avec leurs sources |
+| Données | Sources pérennes, identifiées et actualisables ; exclusions documentées | Décrire disponibilité, couverture, fréquence, limites et responsabilités |
+| Spatial | Bassin versant comme référence envisagée ; articulation avec captage, PPE et autres unités à préciser | Définir calcul, agrégation, navigation et restitution par objet |
+| Multicritère | Prévu dans la V1 après le MVP ; principe de risque acquis | Spécifier méthode, pondérations, profils, données manquantes et garanties d'interprétation |
+| Interfaces | Orientation vers une application principale et des fonctions par profil | Définir profils, droits, exports et diffusion graduée |
+| Traçabilité | Les accords opérationnels peuvent être acquis sans validation formelle en COPRO si leur portée est établie | Ne pas présenter comme « ouvert » un point déjà tranché ; documenter source, portée et éventuelles réserves |
+| Atelier de septembre | Seules les conclusions effectivement validées doivent être intégrées | Ne pas considérer le courriel du 18 septembre comme une réorientation validée à lui seul |
+| Compléments | Plusieurs propositions restent instables | Les arbitrer explicitement, ou les exclure du périmètre retenu |
+
+### Arbitrages à préparer en priorité
+
+1. **Séquence MVP / V1 :** vérifier que tous les passages du CCF décrivent le MVP comme le premier socle et le multicritère comme un complément prévu dans la V1.
+2. **Indicateurs et sources :** arrêter le périmètre du MVP, puis identifier les compléments de V1 et les indicateurs entrant réellement dans le multicritère.
+3. **Référentiels spatiaux :** décider des objets et règles de calcul, d'agrégation et de restitution nécessaires au MVP et au multicritère.
+4. **Méthode multicritère :** arbitrer les familles, les pondérations et les garanties méthodologiques sans présenter comme décidées les options encore en discussion.
+5. **Profils et diffusion :** stabiliser les droits, les exports et les données à accès limité.
+6. **Traçabilité :** retrouver ou référencer les pièces utiles pour les décisions dont la portée est encore difficile à établir, notamment IND-01, AMC-01 et CAD-06.
+
+## 8. Règles de lecture et traçabilité
+
+Le journal détaillé reste la référence pour retrouver les échanges, les alternatives et l'évolution de chaque point. La présente synthèse ne cherche pas à reproduire chaque fiche de décision.
+
+Les décisions et orientations doivent être lues selon leur portée :
+
+- **Acquis / acté :** un accord explicite est identifiable et sa portée est établie par une source pertinente. Une validation formelle en COPRO n'est pas une condition automatique si les échanges établissent clairement l'accord opérationnel.
+- **Retenu en principe :** l'orientation est partagée, mais ses modalités restent à préciser.
+- **À confirmer :** la source ou la portée de l'accord ne permet pas de conclure qu'il est acquis.
+- **Ouvert :** un arbitrage reste nécessaire.
+- **Historique / remplacé :** position conservée pour comprendre l'évolution, mais remplacée seulement si cette évolution est documentée.
+
+En cas de contradiction, une décision ultérieure explicite de COPRO/COPIL prévaut sur une position antérieure. Le statut doit refléter le niveau de preuve disponible et ne doit pas être abaissé par principe au seul motif qu'une décision n'a pas été formalisée en COPRO.
+
+## Annexe — Repères du journal détaillé
+
+Les codes ci-dessous servent à retrouver les entrées du journal source ; ils ne constituent pas une nouvelle numérotation des décisions.
+
+| Domaine | Entrées du journal | Fonction dans la synthèse |
+|---|---|---|
+| Cadrage et périmètre | CAD-01 à CAD-07 | Cœur de métier, exclusions, socle, données et principes techniques |
+| Accès et diffusion | ACC-01 à ACC-06 | Évolution des interfaces, profils, fiches, rapports et droits |
+| Indicateurs et données | IND-01 à IND-19 | Sources, indicateurs, disponibilité, comparabilité et objets spatiaux |
+| Multicritère | AMC-01 à AMC-09 | Principe de risque, familles, pondérations et méthode |
+| Cohérence avec le CCF | CCF-01 à CCF-08 | Points de contrôle entre les orientations et le cahier des charges |
+
+**Note de version :** cette refonte privilégie la synthèse opérationnelle. Les formulations détaillées, les dates d'échanges, les références documentaires et l'historique complet des entrées restent à conserver dans le journal détaillé afin de ne pas perdre la traçabilité.
